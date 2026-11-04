@@ -1,6 +1,6 @@
 // The Professional (Contractor) Program application: a Zoho CRM Web-to-Contact
-// form, rebuilt as our own component. The original embed is kept in
-// docs/reference/contractors_program_form.md.
+// form, rebuilt as our own component. Zoho's embed is kept in
+// docs/reference/contractors_program_form.md (the "NEW FORM" is the current one).
 //
 // The form still posts straight to Zoho from the browser, the way the embed
 // did: Zoho's captcha is checked against the image the visitor's browser
@@ -8,9 +8,11 @@
 // everything around the post — fields, validation and messages are ours, and
 // the post goes into a hidden frame so the visitor never leaves the page.
 
+import { BASE_URL } from "@/app/lib/helpers";
+
 const FORM_ID = "4274033000012277001";
-const FORM_DIGEST = "fd18bc5bd5afdddc50e0f221d32d17daba826864e2d84e7936212f2cc05a4c10";
-const GROUP_DIGEST = "728d9762e31d9117d40ec11b255f0e4e5f64c357581796f8e039d596534c7325";
+const FORM_DIGEST = "fe04ffbc145cf3b9d896a18292e68349fff9f4fef9cf5f5e2b538e83bf9e784198f15a9b76c9bb0f29e877750e001bdb";
+const GROUP_DIGEST = "e235f0a7e7611f4382a1e748a96748414e5e261b074e66c226491cd5f549e9fc";
 
 export const ZOHO_FORM = {
   name: `WebToContacts${FORM_ID}`,
@@ -23,6 +25,11 @@ export const ZOHO_FORM = {
     xmIwtLD: FORM_DIGEST,
     actionType: "Q29udGFjdHM=",
     ldeskuid: "",
+    // Zoho's spam trap ("honeypot" in base64): always sent empty.
+    aG9uZXlwb3Q: "",
+    // Zoho's "Store" field: the site the application came from. All three
+    // brands post to this one form, so this is how the CRM tells them apart.
+    CONTACTCF20: BASE_URL,
   },
 };
 
