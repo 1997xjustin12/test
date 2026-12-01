@@ -32,7 +32,7 @@ export const EMPTY_HOME_PAGE = { enabled: false, sections: [], updatedAt: null }
 export function normalizeHomePage(raw) {
   if (!raw || typeof raw !== "object") return { ...EMPTY_HOME_PAGE };
   const sections = Array.isArray(raw.sections)
-    ? raw.sections.map(normalizeSection).filter(Boolean)
+    ? raw.sections.map((s) => normalizeSection(s)).filter(Boolean)
     : [];
   return {
     enabled: raw.enabled === true,
@@ -69,7 +69,7 @@ export const getHomePage = () =>
 export async function saveHomePage({ enabled, sections }) {
   const record = {
     enabled: enabled === true,
-    sections: (Array.isArray(sections) ? sections : []).map(normalizeSection).filter(Boolean),
+    sections: (Array.isArray(sections) ? sections : []).map((s) => normalizeSection(s)).filter(Boolean),
     updatedAt: new Date().toISOString(),
   };
   await redis.set(HOME_PAGE_KEY, JSON.stringify(record));
@@ -101,8 +101,8 @@ const filesIn = (dir) => {
  * There is no upload in the app. A new image is added to one of these folders
  * and deployed, or its address is pasted into the field.
  */
-export function listPickableImages() {
-  return IMAGE_DIRS.map((dir) => ({
+export function listPickableImages(dirs = IMAGE_DIRS) {
+  return dirs.map((dir) => ({
     label: dir.replace(/^public\//, ""),
     images: filesIn(dir),
   })).filter((group) => group.images.length > 0);

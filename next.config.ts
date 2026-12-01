@@ -130,6 +130,10 @@ const frameSrcDomains = [
   "https://*.zohopublic.com", // Zoho SalesIQ widget iframe
 ];
 
+// Hosts that serve the Get landing page: get.<anything>. Matched against the
+// hostname, without the port.
+const GET_HOST = "get\\..+";
+
 const config: NextConfig = {
   compress: true,
   poweredByHeader: false,
@@ -310,7 +314,28 @@ const config: NextConfig = {
           { key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'self'" },
         ],
       },
+      // The Get landing page is never indexed: here, in its metadata, and in
+      // robots.txt. On a get.* host every response says so, whatever the path.
+      { source: "/get", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      { source: "/get/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: GET_HOST }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
     ];
+  },
+
+  // get.<brand domain> serves the Get landing page (app/(get)/get) at its root,
+  // and a robots.txt that keeps every crawler out. The subdomain is added to
+  // each brand's Vercel project as a domain; nothing else is needed.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", has: [{ type: "host", value: GET_HOST }], destination: "/get" },
+        { source: "/robots.txt", has: [{ type: "host", value: GET_HOST }], destination: "/api/get-page/robots" },
+      ],
+    };
   },
 };
 

@@ -16,6 +16,7 @@ import {
   PanelTop,
   PanelLeftClose,
   PanelLeftOpen,
+  Megaphone,
   Palette,
   Pin,
   Rss,
@@ -50,6 +51,7 @@ const NAV_GROUPS = [
       { name: "FAQs Updater", url: "/admin/faqs-updater", icon: MessagesSquare },
       { name: "Menu Builder", url: "/admin/menu-builder", icon: ListTree },
       { name: "Pinned Products", url: "/admin/pinned-products", icon: Pin },
+      { name: "Get Page", url: "/admin/get-page", icon: Megaphone },
     ],
   },
   {

@@ -29,15 +29,28 @@ import { SECTION_TYPES, newSection, sectionTypeList } from "@/app/lib/home-page/
  * Each section's fields live on its own screen, so this one stays short enough
  * to drag a section from the bottom to the top without scrolling past a dozen
  * colour pickers.
+ *
+ * Shared with the Get page editor (/admin/get-page): every prop after
+ * `initial` defaults to the homepage, so the homepage passes none of them.
  */
+
+const HOME_COPY = {
+  switchTitle: "Use this homepage",
+  switchHelp:
+    "While this is off, visitors see the existing homepage. Build the page first, then switch it on — nothing here is visible to anyone until you do.",
+  on: "On — this page is live",
+  off: "Off — using the current homepage",
+  saved: "Saved. The homepage may take a refresh to catch up.",
+  preview: "View homepage",
+};
 
 const muted = "text-zinc-500 dark:text-zinc-400";
 
-function Row({ section, onToggle, onRemove }) {
+function Row({ section, onToggle, onRemove, types, basePath }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: section.id,
   });
-  const def = SECTION_TYPES[section.type];
+  const def = types[section.type];
   if (!def) return null;
 
   return (
@@ -60,7 +73,7 @@ function Row({ section, onToggle, onRemove }) {
           {section.visible ? "Visible" : "Hidden"}
         </Pill>
         <Link
-          href={`/admin/home-page/${section.id}`}
+          href={`${basePath}/${section.id}`}
           className="rounded-full border border-zinc-200 px-3.5 py-1.5 text-sm font-medium text-zinc-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/10 dark:text-zinc-300 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/10"
         >
           Edit
@@ -77,7 +90,16 @@ function Row({ section, onToggle, onRemove }) {
   );
 }
 
-export default function HomePageList({ initial }) {
+export default function HomePageList({
+  initial,
+  types = SECTION_TYPES,
+  api = "/api/home-page",
+  responseKey = "homePage",
+  basePath = "/admin/home-page",
+  previewHref = "/",
+  copy: copyOverrides,
+}) {
+  const copy = { ...HOME_COPY, ...copyOverrides };
   const router = useRouter();
   const [enabled, setEnabled] = useState(initial.enabled);
   const [sections, setSections] = useState(initial.sections);
@@ -98,14 +120,14 @@ export default function HomePageList({ initial }) {
   };
 
   const put = async (body) => {
-    const res = await fetch("/api/home-page", {
+    const res = await fetch(api, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data?.error || "Save failed");
-    return data.homePage;
+    return data[responseKey];
   };
 
   const save = async () => {
@@ -115,7 +137,7 @@ export default function HomePageList({ initial }) {
       const saved = await put({ enabled, sections });
       setSections(saved.sections);
       setDirty(false);
-      setStatus({ ok: true, message: "Saved. The homepage may take a refresh to catch up." });
+      setStatus({ ok: true, message: copy.saved });
       router.refresh();
     } catch (error) {
       setStatus({ ok: false, message: error.message });
@@ -127,13 +149,13 @@ export default function HomePageList({ initial }) {
   // Adding opens the new section's own screen, so anything pending here is
   // saved first rather than lost on the way.
   const add = async (type) => {
-    const created = newSection(type);
+    const created = newSection(type, types);
     setSaving(true);
     setStatus(null);
     try {
       await put({ enabled, sections: [...sections, created] });
       setDirty(false);
-      router.push(`/admin/home-page/${created.id}`);
+      router.push(`${basePath}/${created.id}`);
     } catch (error) {
       setStatus({ ok: false, message: error.message });
       setSaving(false);
@@ -144,11 +166,8 @@ export default function HomePageList({ initial }) {
     <div className="flex flex-col gap-5">
       <div className={`${cardClass} flex flex-wrap items-center justify-between gap-4 p-4`}>
         <div>
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">Use this homepage</h2>
-          <p className={`max-w-xl text-xs ${muted}`}>
-            While this is off, visitors see the existing homepage. Build the page first, then switch it on —
-            nothing here is visible to anyone until you do.
-          </p>
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">{copy.switchTitle}</h2>
+          <p className={`max-w-xl text-xs ${muted}`}>{copy.switchHelp}</p>
         </div>
         <button
           type="button"
@@ -159,7 +178,7 @@ export default function HomePageList({ initial }) {
               : "border-zinc-300 text-zinc-700 hover:border-indigo-400 dark:border-white/10 dark:text-zinc-300"
           }`}
         >
-          {enabled ? "On — this page is live" : "Off — using the current homepage"}
+          {enabled ? copy.on : copy.off}
         </button>
       </div>
 
@@ -188,6 +207,8 @@ export default function HomePageList({ initial }) {
                     change(sections.map((s) => (s.id === id ? { ...s, visible: !s.visible } : s)))
                   }
                   onRemove={(id) => change(sections.filter((s) => s.id !== id))}
+                  types={types}
+                  basePath={basePath}
                 />
               ))}
             </div>
@@ -197,7 +218,7 @@ export default function HomePageList({ initial }) {
 
       <div className={`${cardClass} flex flex-wrap items-center gap-2 p-4`}>
         <span className={`text-xs font-semibold uppercase tracking-wide ${muted}`}>Add a section</span>
-        {sectionTypeList().map((type) => (
+        {sectionTypeList(types).map((type) => (
           <Pill key={type.type} onClick={() => add(type.type)} title={type.description} disabled={saving}>
             + {type.label}
           </Pill>
@@ -214,12 +235,12 @@ export default function HomePageList({ initial }) {
           {saving ? "Saving…" : dirty ? "Save" : "Saved"}
         </button>
         <a
-          href="/"
+          href={previewHref}
           target="_blank"
           rel="noreferrer"
           className="rounded-xl border border-zinc-300 px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-indigo-400 dark:border-white/10 dark:text-zinc-300"
         >
-          View homepage
+          {copy.preview}
         </a>
         {dirty && !status && <span className={`text-sm ${muted}`}>Unsaved changes</span>}
         {status && (

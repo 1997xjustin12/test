@@ -16,11 +16,27 @@ import { ColorField, ContentField } from "./fields";
  *
  * Content is edited once; only the colours have Light and Dark tabs, since that
  * is all the two designs differ in.
+ *
+ * Shared with the Get page editor: the props after `posts` default to the
+ * homepage.
  */
 
 const muted = "text-zinc-500 dark:text-zinc-400";
 
-export default function SectionEditor({ section: initialSection, siblings, enabled, images, posts }) {
+export default function SectionEditor({
+  section: initialSection,
+  siblings,
+  enabled,
+  images,
+  posts,
+  types = SECTION_TYPES,
+  api = "/api/home-page",
+  responseKey = "homePage",
+  basePath = "/admin/home-page",
+  previewHref = "/",
+  previewLabel = "View homepage",
+  savedMessage = "Saved. The homepage may take a refresh to catch up.",
+}) {
   const router = useRouter();
   const [section, setSection] = useState(initialSection);
   const [tab, setTab] = useState("light");
@@ -28,7 +44,7 @@ export default function SectionEditor({ section: initialSection, siblings, enabl
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState(null);
 
-  const def = SECTION_TYPES[section.type];
+  const def = types[section.type];
 
   const change = (next) => {
     setSection(next);
@@ -49,17 +65,17 @@ export default function SectionEditor({ section: initialSection, siblings, enabl
     try {
       // siblings preserves the running order; this section replaces itself.
       const sections = siblings.map((s) => (s.id === section.id ? section : s));
-      const res = await fetch("/api/home-page", {
+      const res = await fetch(api, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ enabled, sections }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Save failed");
-      const saved = data.homePage.sections.find((s) => s.id === section.id);
+      const saved = data[responseKey].sections.find((s) => s.id === section.id);
       if (saved) setSection(saved);
       setDirty(false);
-      setStatus({ ok: true, message: "Saved. The homepage may take a refresh to catch up." });
+      setStatus({ ok: true, message: savedMessage });
       router.refresh();
     } catch (error) {
       setStatus({ ok: false, message: error.message });
@@ -148,18 +164,18 @@ export default function SectionEditor({ section: initialSection, siblings, enabl
           {saving ? "Saving…" : dirty ? "Save" : "Saved"}
         </button>
         <Link
-          href="/admin/home-page"
+          href={basePath}
           className="rounded-xl border border-zinc-300 px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-indigo-400 dark:border-white/10 dark:text-zinc-300"
         >
           Back to sections
         </Link>
         <a
-          href="/"
+          href={previewHref}
           target="_blank"
           rel="noreferrer"
           className="rounded-xl border border-zinc-300 px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-indigo-400 dark:border-white/10 dark:text-zinc-300"
         >
-          View homepage
+          {previewLabel}
         </a>
         {dirty && !status && <span className={`text-sm ${muted}`}>Unsaved changes</span>}
         {status && (

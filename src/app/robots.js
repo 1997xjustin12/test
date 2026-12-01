@@ -26,6 +26,9 @@ const PRIVATE_PATHS = [
   "/payment_success",
   "/subscribe",
   "/unsubscribe",
+  // The Get landing page (app/(get)/get): never crawled or indexed.
+  "/get",
+  "/get/*",
 ];
 
 /**

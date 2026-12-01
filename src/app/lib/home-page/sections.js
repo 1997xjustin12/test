@@ -650,17 +650,23 @@ export function appearanceDefault(field, mode) {
   return perMode ?? field.default ?? THEME_COLOR;
 }
 
-/** Every section type, in the order the admin should offer them. */
-export const sectionTypeList = () =>
-  Object.entries(SECTION_TYPES).map(([type, def]) => ({
+/**
+ * Every section type, in the order the admin should offer them.
+ *
+ * These helpers take the registry as an optional last argument so another
+ * section-built page (the Get page, lib/get-page/sections.js) can share them;
+ * the homepage passes nothing and gets SECTION_TYPES.
+ */
+export const sectionTypeList = (types = SECTION_TYPES) =>
+  Object.entries(types).map(([type, def]) => ({
     type,
     label: def.label,
     description: def.description,
   }));
 
 /** A new instance of a section, with every field at its default. */
-export function newSection(type) {
-  const def = SECTION_TYPES[type];
+export function newSection(type, types = SECTION_TYPES) {
+  const def = types[type];
   if (!def) return null;
 
   const content = Object.fromEntries(
@@ -726,9 +732,9 @@ function cleanItem(raw, itemSchema) {
  * Whatever is in Redis was written by an admin form, but it is still input, and
  * it is rendered into every visitor's homepage — so it is treated as input.
  */
-export function normalizeSection(raw) {
+export function normalizeSection(raw, types = SECTION_TYPES) {
   if (!isPlainObject(raw)) return null;
-  const def = SECTION_TYPES[raw.type];
+  const def = types[raw.type];
   if (!def) return null;
 
   const content = {};
