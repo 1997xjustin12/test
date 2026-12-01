@@ -21,7 +21,7 @@ export default function TestimonialsSection({ section, ctx }) {
             return (
               <li key={item.id} className="w-[85%] shrink-0 snap-start rounded-lg p-5 sm:w-auto" style={{ background: "var(--cardBg)", color: "var(--cardText)" }}>
                 <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: "var(--theme-primary-600)" }}>
+                  <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: "var(--gp-brand)" }}>
                     {fill(item.name, ctx).trim().charAt(0).toUpperCase()}
                   </span>
                   <div className="min-w-0">

@@ -67,7 +67,10 @@ export function CtaButton({ label, href, ctx, className = "" }) {
   );
 }
 
-const asColor = (value) => (!value || value === THEME_COLOR ? "var(--theme-primary-600)" : value);
+// "theme" is the brand's own colour, set per brand by app/(get)/layout.jsx:
+// --gp-brand in light mode, --gp-brand-dark in dark.
+const asColor = (value, mode) =>
+  !value || value === THEME_COLOR ? (mode === "dark" ? "var(--gp-brand-dark)" : "var(--gp-brand)") : value;
 
 /**
  * Light and dark values for a section, as CSS variables on its root class:
@@ -78,7 +81,7 @@ const asColor = (value) => (!value || value === THEME_COLOR ? "var(--theme-prima
 export function SchemeStyle({ scope, appearance }) {
   const vars = (mode) =>
     Object.entries(appearance?.[mode] ?? {})
-      .map(([key, value]) => `--${key}:${asColor(value)}`)
+      .map(([key, value]) => `--${key}:${asColor(value, mode)}`)
       .join(";");
   const css =
     `.${scope}{${vars("light")}}` +

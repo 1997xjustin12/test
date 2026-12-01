@@ -14,8 +14,9 @@
  *   {phone}  the page's phone number (Get page settings, else the store's)
  * so a link of `tel:{phone}` always dials the number the page shows.
  *
- * Colours default to "theme", the brand accent from /admin/theme-color, so the
- * same defaults give each brand its own colour.
+ * Colours default to "theme", which on this page means the brand's own colour
+ * (app/(get)/layout.jsx): OKO's barn red, and Solana's and BBQ's theme colour
+ * from /admin/theme-color. So the same defaults give each brand its own colour.
  */
 import { THEME_COLOR, newSection } from "@/app/lib/home-page/sections";
 
