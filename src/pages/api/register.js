@@ -1,5 +1,6 @@
 import { withAuthRateLimit } from "@/app/lib/rate-limit";
 import { backendHeaders, forwardRetryAfter } from "@/app/lib/backend-headers";
+import { RECAPTCHA_BYPASSED } from "@/app/lib/recaptcha";
 
 async function handler(req, res) {
   if (req.method !== "POST") {
@@ -28,24 +29,25 @@ async function handler(req, res) {
   }
 
   // Verify reCAPTCHA v3 token
-  if (!recaptchaToken) {
+  if (!recaptchaToken && !RECAPTCHA_BYPASSED) {
     return res.status(400).json({ error: "reCAPTCHA token is required" });
   }
 
   try {
     // Verify reCAPTCHA token with Google
-    const recaptchaResponse = await fetch(
-      `https://www.google.com/recaptcha/api/siteverify`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: `secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`,
-      }
-    );
-
-    const recaptchaData = await recaptchaResponse.json();
+    // Skipped in local development (lib/recaptcha.js): a stand-in that passes
+    // the checks below.
+    const recaptchaData = RECAPTCHA_BYPASSED
+      ? { success: true, score: 1, action: "register" }
+      : await (
+          await fetch(`https://www.google.com/recaptcha/api/siteverify`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: `secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`,
+          })
+        ).json();
 
     // Check if reCAPTCHA verification was successful
     if (!recaptchaData.success) {

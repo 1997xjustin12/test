@@ -1,3 +1,4 @@
+import { RECAPTCHA_BYPASSED } from "@/app/lib/recaptcha";
 import { checkoutMessage, getCheckoutState } from "@/app/lib/checkout-availability";
 import { placeOrder } from "@/app/lib/checkout/place-order";
 import { backendHeaders } from "@/app/lib/backend-headers";
@@ -22,6 +23,7 @@ export const config = { maxDuration: 60 };
 const TIMEOUT_MS = 20_000;
 
 async function verifyRecaptcha(token) {
+  if (RECAPTCHA_BYPASSED) return null; // local development; see lib/recaptcha.js
   try {
     const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
       method: "POST",

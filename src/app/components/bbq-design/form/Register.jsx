@@ -82,7 +82,12 @@ function RegisterForm() {
     e.preventDefault();
 
     // Validate reCAPTCHA v3
-    if (!executeRecaptcha) {
+    // In local development reCAPTCHA can't work (the keys aren't registered
+    // for localhost), so carry on without a token; the server skips the check
+    // there too. See lib/recaptcha.js.
+    const localDev = process.env.NODE_ENV === "development";
+
+    if (!executeRecaptcha && !localDev) {
       setMessage({
         type: "error",
         text: "reCAPTCHA not available. Please try again.",
@@ -92,13 +97,15 @@ function RegisterForm() {
 
     let recaptchaToken;
     try {
-      recaptchaToken = await executeRecaptcha("register");
+      recaptchaToken = executeRecaptcha ? await executeRecaptcha("register") : undefined;
     } catch (error) {
-      setMessage({
-        type: "error",
-        text: "reCAPTCHA verification failed. Please try again.",
-      });
-      return;
+      if (!localDev) {
+        setMessage({
+          type: "error",
+          text: "reCAPTCHA verification failed. Please try again.",
+        });
+        return;
+      }
     }
 
     if (!isValidUsername(form?.username)) {

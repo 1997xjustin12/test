@@ -345,7 +345,12 @@ export default function useCheckout() {
       return;
     }
 
-    if (!executeRecaptcha) {
+    // In local development reCAPTCHA can't work (the keys aren't registered
+    // for localhost), so carry on without a token; the server skips the check
+    // there too. See lib/recaptcha.js.
+    const localDev = process.env.NODE_ENV === "development";
+
+    if (!executeRecaptcha && !localDev) {
       setFormError("reCAPTCHA not available. Please refresh the page and try again.");
       setIsSubmitting(false);
       return;
@@ -353,12 +358,14 @@ export default function useCheckout() {
 
     let recaptchaToken;
     try {
-      recaptchaToken = await executeRecaptcha("checkout");
+      recaptchaToken = executeRecaptcha ? await executeRecaptcha("checkout") : undefined;
     } catch (err) {
       console.error("[Checkout] reCAPTCHA verification failed:", err);
-      setFormError("reCAPTCHA verification failed. Please try again.");
-      setIsSubmitting(false);
-      return;
+      if (!localDev) {
+        setFormError("reCAPTCHA verification failed. Please try again.");
+        setIsSubmitting(false);
+        return;
+      }
     }
 
     if (!cartTotal?.allowPay) {

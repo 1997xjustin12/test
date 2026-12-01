@@ -15,6 +15,17 @@
  *            customer out of their account; the rate limits still apply.
  */
 
+/**
+ * Skipped in local development. The brands' reCAPTCHA keys aren't registered
+ * for localhost, so Google never issues a valid token there and every sign-in,
+ * registration and checkout on a dev server was refused. Both conditions are
+ * required: `next dev` (NODE_ENV "development") and not on Vercel, so a
+ * deployment can't turn the check off by a stray NODE_ENV setting.
+ * Used by every server-side reCAPTCHA check (login, forgot-password, register,
+ * place-order).
+ */
+export const RECAPTCHA_BYPASSED = process.env.NODE_ENV === "development" && !process.env.VERCEL;
+
 const MIN_SCORE = 0.5;
 const TIMEOUT_MS = 5_000;
 
@@ -26,6 +37,7 @@ export const RECAPTCHA_FAILED_MESSAGE =
  * @returns {{ ok: true } | { ok: false, reason: string }}
  */
 export async function verifyRecaptcha(token, expectedAction) {
+  if (RECAPTCHA_BYPASSED) return { ok: true };
   const secret = process.env.RECAPTCHA_SECRET_KEY;
   if (!secret) {
     console.error(`[recaptcha] RECAPTCHA_SECRET_KEY is not set; allowing ${expectedAction} unverified`);
