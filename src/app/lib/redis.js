@@ -1,10 +1,18 @@
 import { Redis } from "@upstash/redis";
 import { STORE_ID, storeKey } from "@/app/lib/store";
 
-// How long one Redis command may take before the caller gives up and falls
-// back. Normal latency is well under 100 ms; this only bites when Redis is
-// down or hanging.
-const REDIS_TIMEOUT_MS = 3000;
+// How long one Redis command may take before the caller gives up. Reads sit in
+// page renders, where a hanging Redis must not hold the page: they give up
+// after 3 s and the caller falls back. Writes are admin saves, and a large
+// record is slow to send — on the self-hosted server a 100 KB write took
+// 2.8 s (measured 2026-12-01) — so they get 15 s rather than failing a save
+// that would have succeeded.
+const READ_TIMEOUT_MS = 3000;
+const WRITE_TIMEOUT_MS = 15000;
+const READ_COMMANDS = new Set([
+  "get", "mget", "exists", "type", "ttl", "pttl", "scan", "ping",
+  "hget", "hgetall", "hmget", "zrange", "zscore", "smembers", "sismember", "lrange", "strlen",
+]);
 
 // The client's defaults were 5 retries with exponential backoff (about 4.3 s
 // of waiting) and no timeout at all, so every Redis read in a page waited
@@ -23,11 +31,12 @@ const client = new Redis({
 // Only methods that return a promise are wrapped; pipeline() and the json
 // helper pass through unchanged.
 const withTimeout = (promise, name) => {
+  const limit = READ_COMMANDS.has(name) ? READ_TIMEOUT_MS : WRITE_TIMEOUT_MS;
   let timer;
   return Promise.race([
     promise,
     new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error(`Redis ${name} timed out after ${REDIS_TIMEOUT_MS} ms`)), REDIS_TIMEOUT_MS);
+      timer = setTimeout(() => reject(new Error(`Redis ${name} timed out after ${limit} ms`)), limit);
     }),
   ]).finally(() => clearTimeout(timer));
 };
