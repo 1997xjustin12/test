@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link';
+import { ELLIPSIS, pageWindow } from "@/app/lib/pagination";
 
 function Paginator({ current_page = 1, total_pages = 1 }) {
   const cur = parseInt(current_page);
@@ -28,7 +29,11 @@ function Paginator({ current_page = 1, total_pages = 1 }) {
             <Link prefetch={false} href={`/blogs?page=${cur - 1}`} className="ais-Pagination-link" aria-label="Previous Page">‹</Link>
           )}
         </li>
-        {Array.from({ length: total }, (_, i) => i + 1).map((page) => (
+        {pageWindow(cur, total).map((page, i) => page === ELLIPSIS ? (
+          <li key={`gap-${i}`} className="ais-Pagination-item ais-Pagination-item--disabled" aria-hidden="true">
+            <span className="ais-Pagination-link">{ELLIPSIS}</span>
+          </li>
+        ) : (
           <li key={page} className={`ais-Pagination-item ais-Pagination-item--page${cur === page ? " ais-Pagination-item--selected" : ""}`}>
             <Link prefetch={false} href={`/blogs?page=${page}`} className="ais-Pagination-link" aria-label={`Page ${page}`}>{page}</Link>
           </li>

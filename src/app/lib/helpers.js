@@ -1242,6 +1242,21 @@ const BRAND_LOGOS = new Set(
 export const brandLogoPath = (slug) =>
   slug && BRAND_LOGOS.has(slug) ? `/images/brand-logo/${slug}.webp` : null;
 
+/** Files in public/images/nav-item-images, listed by next.config.ts at build time. */
+const NAV_ITEM_IMAGES = new Set(
+  (process.env.NEXT_PUBLIC_NAV_ITEM_IMAGES || "").split(",").filter(Boolean),
+);
+
+/**
+ * The image for a menu card on a listing page (e.g. /brands), or null when
+ * there is none: the menu item's own feature_image, else its file in
+ * public/images/nav-item-images if one exists. Null rather than a guessed path
+ * so the card can show its name instead of a broken image.
+ */
+export const navCardImage = (item) =>
+  item?.feature_image ||
+  (item?.slug && NAV_ITEM_IMAGES.has(item.slug) ? `/images/nav-item-images/${item.slug}.webp` : null);
+
 export function mapBrandResults(brand) {
   if (!brand) return null;
   const slug = createSlug(brand.key);

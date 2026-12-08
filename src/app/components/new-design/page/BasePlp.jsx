@@ -1,15 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { BASE_URL } from "@/app/lib/helpers";
+import { BASE_URL, navCardImage } from "@/app/lib/helpers";
 import CollectionCarouselWrap from "@/app/components/atom/CollectionCarouselWrap";
 import CategoryCollectionCarouselWrap from "@/app/components/atom/CategoryCollectionCarouselWrap";
 import MobileCategoryGrid from "@/app/components/atom/MobileCategoryGrid";
 import ProductsSectionV2 from "@/app/components/molecule/ProductsSectionV2";
-
-function getNavImage(item){
-  return item?.feature_image || `/images/nav-item-images/${item?.slug}.webp`; 
-}
 
 function BasePlp({ page_details, initialFilterString = "", initialHits = null }) {
   if (!page_details) return notFound();
@@ -83,14 +79,16 @@ function BasePlp({ page_details, initialFilterString = "", initialHits = null })
                 >
                   <div className={`w-full p-4 ${item?.slug ? "bg-white dark:bg-gray-900" : "bg-gray-100 dark:bg-gray-800"}`}>
                     <div className="aspect-1 relative w-full overflow-hidden">
-                      {item?.slug && (
+                      {navCardImage(item) ? (
                         <Image
-                          src={getNavImage(item)}
+                          src={navCardImage(item)}
                           alt={`category-${item?.slug}`}
                           fill
                           className="object-contain group-hover:scale-[1.03] transition-transform duration-300"
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                         />
+                      ) : (
+                        <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-sm font-semibold leading-snug opacity-60">{item?.name}</span>
                       )}
                     </div>
                   </div>

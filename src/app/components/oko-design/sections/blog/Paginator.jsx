@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link';
+import { ELLIPSIS, pageWindow } from "@/app/lib/pagination";
 
 // §9 pagination: square 34px bordered cells matching the card "+" button /
 // ui/Pagination; current page is filled --char (inverts in dark mode).
@@ -36,8 +37,10 @@ function Paginator({ current_page = 1, total_pages = 1 }) {
         <Link prefetch={false} href={`/blogs?page=${cur - 1}`} className={`${CELL} ${IDLE}`} aria-label="Previous page">‹</Link>
       )}
 
-      {Array.from({ length: total }, (_, i) => i + 1).map((page) => (
-        cur === page ? (
+      {pageWindow(cur, total).map((page, i) => (
+        page === ELLIPSIS ? (
+          <span key={`gap-${i}`} className="h-[34px] min-w-[20px] flex items-center justify-center font-inter text-xs text-oko-stone" aria-hidden="true">{ELLIPSIS}</span>
+        ) : cur === page ? (
           <span key={page} className={`${CELL} ${ACTIVE}`} aria-current="page" aria-label={`Page ${page}`}>{page}</span>
         ) : (
           <Link key={page} prefetch={false} href={`/blogs?page=${page}`} className={`${CELL} ${IDLE}`} aria-label={`Page ${page}`}>{page}</Link>

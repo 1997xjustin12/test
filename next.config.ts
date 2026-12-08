@@ -20,6 +20,21 @@ const brandLogos = (() => {
   }
 })();
 
+// The listing-card fallback images in public/images/nav-item-images, for the
+// same reason: a menu card with no feature_image fell back to
+// /images/nav-item-images/<slug>.webp whether or not the file existed, and
+// that folder only holds "shop-…" category images, so every brand card without
+// a feature_image rendered as a broken image (/brands, 8 Dec 2026).
+const navItemImages = (() => {
+  try {
+    return readdirSync(path.join(process.cwd(), "public", "images", "nav-item-images"))
+      .filter((file) => file.endsWith(".webp"))
+      .map((file) => file.slice(0, -".webp".length));
+  } catch {
+    return [];
+  }
+})();
+
 // The images the Favicon & Logo admin offers as one-click choices: every image
 // in public/favicon and public/logo, listed at build time for the same reason
 // as brandLogos above — on Vercel, public/ is served from the CDN and is not on
@@ -139,6 +154,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   env: {
     NEXT_PUBLIC_BRAND_LOGOS: brandLogos.join(","),
+    NEXT_PUBLIC_NAV_ITEM_IMAGES: navItemImages.join(","),
     // Read by admin/favicon-and-logo/page.jsx. Comma-joined; file names are
     // URI-encoded, so a comma in one cannot split the list.
     BRANDING_FAVICON_OPTIONS: publicImages("favicon").join(","),

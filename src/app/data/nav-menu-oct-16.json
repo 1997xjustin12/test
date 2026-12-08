@@ -62,7 +62,8 @@
         "children": [],
         "menu_id": "yiq2vhnk7",
         "parent_id": "ljsk31wrt",
-        "slug": "gas-fireplaces"
+        "slug": "gas-fireplaces",
+        "feature_image": "/images/feature/fire-pits-2.avif"
       },
       {
         "id": "v574fqsp5",
@@ -88,7 +89,8 @@
         "children": [],
         "menu_id": "v574fqsp5",
         "parent_id": "ljsk31wrt",
-        "slug": "electric-fireplaces"
+        "slug": "electric-fireplaces",
+        "feature_image": "/images/feature/featured-collection-freestanding-electric-fireplaces.webp"
       },
       {
         "id": "q14f1j8l7",
@@ -114,7 +116,8 @@
         "children": [],
         "menu_id": "q14f1j8l7",
         "parent_id": "ljsk31wrt",
-        "slug": "shop-all-fireplaces"
+        "slug": "shop-all-fireplaces",
+        "feature_image": "/images/feature/shop-all-fireplaces.webp"
       }
     ],
     "menu_id": "ljsk31wrt",
@@ -157,7 +160,8 @@
         "children": [],
         "menu_id": "lxldomel0",
         "parent_id": "5kgpsu2pf",
-        "slug": "gas-patio-heaters"
+        "slug": "gas-patio-heaters",
+        "feature_image": "/images/feature/gas-patio-heaters.webp"
       },
       {
         "id": "96e6xzyjc",
@@ -183,7 +187,8 @@
         "children": [],
         "menu_id": "96e6xzyjc",
         "parent_id": "5kgpsu2pf",
-        "slug": "electric-patio-heaters"
+        "slug": "electric-patio-heaters",
+        "feature_image": "/images/feature/electric-patio-heaters.webp"
       },
       {
         "id": "7ljr6gi17",
@@ -209,7 +214,8 @@
         "children": [],
         "menu_id": "7ljr6gi17",
         "parent_id": "5kgpsu2pf",
-        "slug": "freestanding-patio-heaters"
+        "slug": "freestanding-patio-heaters",
+        "feature_image": "/images/feature/freestanding-patio-heaters.webp"
       },
       {
         "id": "ap2p30re0",
@@ -235,7 +241,8 @@
         "children": [],
         "menu_id": "ap2p30re0",
         "parent_id": "5kgpsu2pf",
-        "slug": "shop-all-patio-heaters"
+        "slug": "shop-all-patio-heaters",
+        "feature_image": "/images/feature/shop-all-patio-heaters.webp"
       }
     ],
     "menu_id": "5kgpsu2pf",
@@ -302,7 +309,8 @@
         "children": [],
         "menu_id": "eo0mnw34v",
         "parent_id": "6uvgok9uw",
-        "slug": "shop-blaze-built-in-grills"
+        "slug": "shop-blaze-built-in-grills",
+        "feature_image": "/images/feature/blaze-builtin-grills.webp"
       },
       {
         "id": "9b2cgwcjk",
@@ -368,7 +376,8 @@
         "children": [],
         "menu_id": "yatc5w18s",
         "parent_id": "6uvgok9uw",
-        "slug": "shop-bull-built-in-grills"
+        "slug": "shop-bull-built-in-grills",
+        "feature_image": "/images/feature/bull-builtin-grills.webp"
       },
       {
         "id": "b688rmvzl",
@@ -434,7 +443,8 @@
         "children": [],
         "menu_id": "1lb8y5r15",
         "parent_id": "6uvgok9uw",
-        "slug": "shop-eloquence-built-in-grills"
+        "slug": "shop-eloquence-built-in-grills",
+        "feature_image": "/images/feature/eloquence-grills.webp"
       },
       {
         "id": "347v6vy78",
@@ -700,7 +710,8 @@
         "children": [],
         "menu_id": "5f03semvb",
         "parent_id": "6uvgok9uw",
-        "slug": "shop-twin-eagles-built-in-grills"
+        "slug": "shop-twin-eagles-built-in-grills",
+        "feature_image": "/images/feature/twin-eagles-builtin-grills.webp"
       },
       {
         "id": "mkaxyl2b5",
@@ -726,7 +737,8 @@
         "children": [],
         "menu_id": "mkaxyl2b5",
         "parent_id": "6uvgok9uw",
-        "slug": "shop-all-built-in-grills"
+        "slug": "shop-all-built-in-grills",
+        "feature_image": "/images/feature/built-in-grills.webp"
       }
     ],
     "menu_id": "6uvgok9uw",
@@ -789,7 +801,8 @@
         "children": [],
         "menu_id": "hcnzcpay2",
         "parent_id": "8ohr6y5oc",
-        "slug": "shop-blaze-freestanding-grills"
+        "slug": "shop-blaze-freestanding-grills",
+        "feature_image": "/images/feature/blaze-freestanding-grills.webp"
       },
       {
         "id": "j3t9ipwhp",
@@ -875,7 +888,8 @@
         "children": [],
         "menu_id": "6t1evg64s",
         "parent_id": "8ohr6y5oc",
-        "slug": "shop-bull-freestanding-grills"
+        "slug": "shop-bull-freestanding-grills",
+        "feature_image": "/images/feature/bull-freestanding-grills.webp"
       },
       {
         "id": "xnxkmiee8",
@@ -1076,7 +1090,8 @@
         "children": [],
         "menu_id": "j8wbs51n0",
         "parent_id": "8ohr6y5oc",
-        "slug": "shop-twin-eagles-freestanding-grills"
+        "slug": "shop-twin-eagles-freestanding-grills",
+        "feature_image": "/images/feature/twin-eagles-freestanding-grills.webp"
       },
       {
         "id": "zvnxn2g3c",
@@ -1102,7 +1117,8 @@
         "children": [],
         "menu_id": "zvnxn2g3c",
         "parent_id": "8ohr6y5oc",
-        "slug": "shop-all-freestanding-grills"
+        "slug": "shop-all-freestanding-grills",
+        "feature_image": "/images/feature/freestanding-grills.webp"
       }
     ],
     "menu_id": "8ohr6y5oc",
@@ -1143,7 +1159,8 @@
         "children": [],
         "menu_id": "8doa7cjl2",
         "parent_id": "9r9wr2pw3",
-        "slug": "compact-refrigerators"
+        "slug": "compact-refrigerators",
+        "feature_image": "/images/feature/compact-refrigerators.webp"
       },
       {
         "id": "8qaa1tsvw",
@@ -1163,7 +1180,8 @@
         "children": [],
         "menu_id": "8qaa1tsvw",
         "parent_id": "9r9wr2pw3",
-        "slug": "outdoor-beverage-fridges"
+        "slug": "outdoor-beverage-fridges",
+        "feature_image": "/images/feature/outdoor-beverage-fridges.webp"
       },
       {
         "id": "7m8u424kt",
@@ -1183,7 +1201,8 @@
         "children": [],
         "menu_id": "7m8u424kt",
         "parent_id": "9r9wr2pw3",
-        "slug": "outdoor-ice-makers"
+        "slug": "outdoor-ice-makers",
+        "feature_image": "/images/feature/outdoor-ice-makers.webp"
       },
       {
         "id": "dgv9excc3",
@@ -1203,7 +1222,8 @@
         "children": [],
         "menu_id": "dgv9excc3",
         "parent_id": "9r9wr2pw3",
-        "slug": "outdoor-wine-coolers"
+        "slug": "outdoor-wine-coolers",
+        "feature_image": "/images/feature/outdoor-wine-coolers.webp"
       },
       {
         "id": "61kvqkr1p",
@@ -1223,7 +1243,8 @@
         "children": [],
         "menu_id": "61kvqkr1p",
         "parent_id": "9r9wr2pw3",
-        "slug": "outdoor-kegerators"
+        "slug": "outdoor-kegerators",
+        "feature_image": "/images/feature/outdoor-kegators.webp"
       },
       {
         "id": "8scegel91",
@@ -1243,7 +1264,8 @@
         "children": [],
         "menu_id": "8scegel91",
         "parent_id": "9r9wr2pw3",
-        "slug": "outdoor-compact-freezers"
+        "slug": "outdoor-compact-freezers",
+        "feature_image": "/images/feature/outdoor-compact-freezers.webp"
       }
     ],
     "menu_id": "9r9wr2pw3",
@@ -1284,7 +1306,8 @@
         "children": [],
         "menu_id": "bt782nn2o",
         "parent_id": "yraox67cx",
-        "slug": "shop-all-outdoor-kitchen-storage"
+        "slug": "shop-all-outdoor-kitchen-storage",
+        "feature_image": "/images/feature/outdoor-storage.webp"
       },
       {
         "id": "59xgbqjdh",
@@ -1304,7 +1327,8 @@
         "children": [],
         "menu_id": "59xgbqjdh",
         "parent_id": "yraox67cx",
-        "slug": "access-doors"
+        "slug": "access-doors",
+        "feature_image": "/images/feature/access-doors.webp"
       },
       {
         "id": "sg62sxlpf",
@@ -1324,7 +1348,8 @@
         "children": [],
         "menu_id": "sg62sxlpf",
         "parent_id": "yraox67cx",
-        "slug": "storage-drawers"
+        "slug": "storage-drawers",
+        "feature_image": "/images/feature/storage-drawers.webp"
       },
       {
         "id": "st6viom0t",
@@ -1344,7 +1369,8 @@
         "children": [],
         "menu_id": "st6viom0t",
         "parent_id": "yraox67cx",
-        "slug": "door-and-drawer-combos"
+        "slug": "door-and-drawer-combos",
+        "feature_image": "/images/feature/door-and-drawer-combos.webp"
       },
       {
         "id": "ompro4gjg",
@@ -1364,7 +1390,8 @@
         "children": [],
         "menu_id": "ompro4gjg",
         "parent_id": "yraox67cx",
-        "slug": "storage-pantries"
+        "slug": "storage-pantries",
+        "feature_image": "/images/feature/storage-pantries.webp"
       },
       {
         "id": "ehj756aav",
@@ -1384,7 +1411,8 @@
         "children": [],
         "menu_id": "ehj756aav",
         "parent_id": "yraox67cx",
-        "slug": "trash-bins"
+        "slug": "trash-bins",
+        "feature_image": "/images/feature/trash-bins.webp"
       },
       {
         "id": "cwxv4ruhs",
@@ -1404,7 +1432,8 @@
         "children": [],
         "menu_id": "cwxv4ruhs",
         "parent_id": "yraox67cx",
-        "slug": "ice-bins-and-storage"
+        "slug": "ice-bins-and-storage",
+        "feature_image": "/images/feature/ice-bins-storage.webp"
       },
       {
         "id": "uhmesy6y1",
@@ -1424,7 +1453,8 @@
         "children": [],
         "menu_id": "uhmesy6y1",
         "parent_id": "yraox67cx",
-        "slug": "propane-tank-bins"
+        "slug": "propane-tank-bins",
+        "feature_image": "/images/feature/propane-tank-bins.webp"
       },
       {
         "id": "ffje16umb",
@@ -1444,7 +1474,8 @@
         "children": [],
         "menu_id": "ffje16umb",
         "parent_id": "yraox67cx",
-        "slug": "paper-towel-bins"
+        "slug": "paper-towel-bins",
+        "feature_image": "/images/feature/paper-towel-bins.webp"
       },
       {
         "id": "cyqz8r6iv",
@@ -1464,7 +1495,8 @@
         "children": [],
         "menu_id": "cyqz8r6iv",
         "parent_id": "yraox67cx",
-        "slug": "spice-racks"
+        "slug": "spice-racks",
+        "feature_image": "/images/feature/spice-racks.webp"
       },
       {
         "id": "rf5xygtu0",
@@ -1484,12 +1516,14 @@
         "children": [],
         "menu_id": "rf5xygtu0",
         "parent_id": "yraox67cx",
-        "slug": "warming-drawers"
+        "slug": "warming-drawers",
+        "feature_image": "/images/feature/warming-drawers.webp"
       }
     ],
     "menu_id": "yraox67cx",
     "parent_id": "",
-    "slug": "outdoor-storage"
+    "slug": "outdoor-storage",
+    "feature_image": "/images/feature/outdoor-storage.webp"
   },
   {
     "id": "mo4lmuf8m",
@@ -1606,7 +1640,8 @@
         ],
         "menu_id": "9yzd2ila8",
         "parent_id": "mo4lmuf8m",
-        "slug": "shop-all-open-box"
+        "slug": "shop-all-open-box",
+        "feature_image": "/images/feature/open-box.webp"
       },
       {
         "id": "y19t7dhj6",
@@ -1632,7 +1667,8 @@
         "children": [],
         "menu_id": "y19t7dhj6",
         "parent_id": "mo4lmuf8m",
-        "slug": "close-out-deals"
+        "slug": "close-out-deals",
+        "feature_image": "/images/feature/close-out-deals.webp"
       },
       {
         "id": "w69buvjaf",
@@ -1658,7 +1694,8 @@
         "children": [],
         "menu_id": "w69buvjaf",
         "parent_id": "mo4lmuf8m",
-        "slug": "package-deals"
+        "slug": "package-deals",
+        "feature_image": "/images/feature/package deals.webp"
       },
       {
         "id": "xunipxexb",
@@ -1684,7 +1721,8 @@
         "children": [],
         "menu_id": "xunipxexb",
         "parent_id": "mo4lmuf8m",
-        "slug": "clearance-sale"
+        "slug": "clearance-sale",
+        "feature_image": "/images/feature/clearance-sale.webp"
       }
     ],
     "menu_id": "mo4lmuf8m",
@@ -1891,7 +1929,8 @@
         ],
         "menu_id": "o85426zus",
         "parent_id": "e3gza49s5",
-        "slug": "blaze-outdoor-products"
+        "slug": "blaze-outdoor-products",
+        "feature_image": "/images/feature/blaze-outdoor-products-logo.webp"
       },
       {
         "id": "ysu2jgpcv",
@@ -1987,7 +2026,8 @@
         ],
         "menu_id": "ysu2jgpcv",
         "parent_id": "e3gza49s5",
-        "slug": "aog"
+        "slug": "aog",
+        "feature_image": "/images/feature/AOG.webp"
       },
       {
         "id": "b5i0sz6y5",
@@ -2123,7 +2163,8 @@
         ],
         "menu_id": "b5i0sz6y5",
         "parent_id": "e3gza49s5",
-        "slug": "bonfire"
+        "slug": "bonfire",
+        "feature_image": "/images/feature/bonefire-logo.webp"
       },
       {
         "id": "ko9x9v63c",
@@ -2279,7 +2320,8 @@
         ],
         "menu_id": "ko9x9v63c",
         "parent_id": "e3gza49s5",
-        "slug": "delta-heat"
+        "slug": "delta-heat",
+        "feature_image": "/images/feature/delta-heat-logo.webp"
       },
       {
         "id": "d3u9id38k",
@@ -2591,7 +2633,8 @@
         ],
         "menu_id": "izrkexdmd",
         "parent_id": "e3gza49s5",
-        "slug": "renaissance-cooking-systems"
+        "slug": "renaissance-cooking-systems",
+        "feature_image": "/images/feature/renaissance_cooking_systems_logo.webp"
       },
       {
         "id": "7txx4cbvb",
@@ -2753,7 +2796,8 @@
         ],
         "menu_id": "7txx4cbvb",
         "parent_id": "e3gza49s5",
-        "slug": "napoleon"
+        "slug": "napoleon",
+        "feature_image": "/images/feature/napoleon.webp"
       },
       {
         "id": "xl5mp4rz6",
@@ -2909,7 +2953,8 @@
         ],
         "menu_id": "xl5mp4rz6",
         "parent_id": "e3gza49s5",
-        "slug": "summerset-professional-grills"
+        "slug": "summerset-professional-grills",
+        "feature_image": "/images/feature/summerset.webp"
       },
       {
         "id": "ntmewjyo1",
@@ -3030,7 +3075,8 @@
         ],
         "menu_id": "ntmewjyo1",
         "parent_id": "e3gza49s5",
-        "slug": "twin-eagles"
+        "slug": "twin-eagles",
+        "feature_image": "/images/feature/2017_TwinEagles_logo.webp"
       },
       {
         "id": "8dynzq721",
@@ -3146,7 +3192,8 @@
         ],
         "menu_id": "8dynzq721",
         "parent_id": "e3gza49s5",
-        "slug": "tec-grills"
+        "slug": "tec-grills",
+        "feature_image": "/images/feature/tec.webp"
       },
       {
         "id": "jsib07osu",
@@ -3267,7 +3314,8 @@
         ],
         "menu_id": "jsib07osu",
         "parent_id": "e3gza49s5",
-        "slug": "lion-premium-grills"
+        "slug": "lion-premium-grills",
+        "feature_image": "/images/feature/lion-premium-grills.webp"
       },
       {
         "id": "9idpi89gi",
@@ -3343,7 +3391,8 @@
         ],
         "menu_id": "9idpi89gi",
         "parent_id": "e3gza49s5",
-        "slug": "le-griddle"
+        "slug": "le-griddle",
+        "feature_image": "/images/feature/Le_Griddle_Online.webp"
       },
       {
         "id": "r6enzz4vx",
@@ -3459,7 +3508,8 @@
         ],
         "menu_id": "r6enzz4vx",
         "parent_id": "e3gza49s5",
-        "slug": "broilmaster"
+        "slug": "broilmaster",
+        "feature_image": "/images/feature/broilmaster-logo.webp"
       },
       {
         "id": "0kxts6wcn",
@@ -3595,7 +3645,8 @@
         ],
         "menu_id": "0kxts6wcn",
         "parent_id": "e3gza49s5",
-        "slug": "pgs"
+        "slug": "pgs",
+        "feature_image": "/images/feature/PGS.webp"
       },
       {
         "id": "xiav9adnv",
@@ -3671,7 +3722,8 @@
         ],
         "menu_id": "xiav9adnv",
         "parent_id": "e3gza49s5",
-        "slug": "pacific-coast-manufacturing"
+        "slug": "pacific-coast-manufacturing",
+        "feature_image": "/images/feature/pcm.webp"
       },
       {
         "id": "9ukw7gpxb",
@@ -3752,7 +3804,8 @@
         ],
         "menu_id": "9ukw7gpxb",
         "parent_id": "e3gza49s5",
-        "slug": "modern-home-products"
+        "slug": "modern-home-products",
+        "feature_image": "/images/feature/mhp.webp"
       },
       {
         "id": "wbdqnf8tg",
@@ -3888,7 +3941,8 @@
         ],
         "menu_id": "wbdqnf8tg",
         "parent_id": "e3gza49s5",
-        "slug": "trueflame"
+        "slug": "trueflame",
+        "feature_image": "/images/feature/trueflame-primary-logo-primary-color-rgb-754px_72ppi.webp"
       },
       {
         "id": "oj17xmkda",
@@ -3944,7 +3998,8 @@
         ],
         "menu_id": "oj17xmkda",
         "parent_id": "e3gza49s5",
-        "slug": "fire-magic"
+        "slug": "fire-magic",
+        "feature_image": "/images/feature/fire-magic.webp"
       },
       {
         "id": "6t4w5qjlb",
@@ -4060,7 +4115,8 @@
         ],
         "menu_id": "6t4w5qjlb",
         "parent_id": "e3gza49s5",
-        "slug": "primo-ceramic-grill"
+        "slug": "primo-ceramic-grill",
+        "feature_image": "/images/feature/primo-ceramic-grills.webp"
       },
       {
         "id": "92dd3crgr",
@@ -4136,7 +4192,8 @@
         ],
         "menu_id": "92dd3crgr",
         "parent_id": "e3gza49s5",
-        "slug": "infratech-grills"
+        "slug": "infratech-grills",
+        "feature_image": "/images/feature/Infratech-logo.webp"
       },
       {
         "id": "6b9tv9yza",
@@ -4212,7 +4269,8 @@
         ],
         "menu_id": "6b9tv9yza",
         "parent_id": "e3gza49s5",
-        "slug": "bromic-heaters"
+        "slug": "bromic-heaters",
+        "feature_image": "/images/feature/bromic.webp"
       },
       {
         "id": "7sqeyxm3w",
@@ -4268,7 +4326,8 @@
         ],
         "menu_id": "7sqeyxm3w",
         "parent_id": "e3gza49s5",
-        "slug": "sunglo"
+        "slug": "sunglo",
+        "feature_image": "/images/feature/sunglo-logo.webp"
       },
       {
         "id": "dzgrnh6w7",
@@ -4324,7 +4383,8 @@
         ],
         "menu_id": "dzgrnh6w7",
         "parent_id": "e3gza49s5",
-        "slug": "sunpak"
+        "slug": "sunpak",
+        "feature_image": "/images/feature/sunpak.webp"
       },
       {
         "id": "s4z0evx3q",
@@ -4380,7 +4440,8 @@
         ],
         "menu_id": "s4z0evx3q",
         "parent_id": "e3gza49s5",
-        "slug": "summit-appliance"
+        "slug": "summit-appliance",
+        "feature_image": "/images/feature/summit-appliance.webp"
       },
       {
         "id": "6hsrrhxal",
@@ -4395,7 +4456,8 @@
         "children": [],
         "menu_id": "6hsrrhxal",
         "parent_id": "e3gza49s5",
-        "slug": "coulee-colorado"
+        "slug": "coulee-colorado",
+        "feature_image": "/images/feature/coulee colorado.webp"
       },
       {
         "id": "9ce1jum4w",
@@ -4491,7 +4553,8 @@
         ],
         "menu_id": "9ce1jum4w",
         "parent_id": "e3gza49s5",
-        "slug": "oci-grills"
+        "slug": "oci-grills",
+        "feature_image": "/images/feature/ociprogrill.webp"
       },
       {
         "id": "1gs9mm4li",
@@ -4567,7 +4630,8 @@
         ],
         "menu_id": "1gs9mm4li",
         "parent_id": "e3gza49s5",
-        "slug": "peterson-gas-logs"
+        "slug": "peterson-gas-logs",
+        "feature_image": "/images/feature/0007752_realfyre-rh-peterson-gas-logs_350.webp"
       },
       {
         "id": "n64sxkoia",
@@ -4623,7 +4687,8 @@
         ],
         "menu_id": "n64sxkoia",
         "parent_id": "e3gza49s5",
-        "slug": "brand-man-grills"
+        "slug": "brand-man-grills",
+        "feature_image": "/images/feature/brand-man-grills.webp"
       },
       {
         "id": "j42jpdjms",
@@ -4819,7 +4884,8 @@
         ],
         "menu_id": "bb3m5yimp",
         "parent_id": "e3gza49s5",
-        "slug": "grandeur"
+        "slug": "grandeur",
+        "feature_image": "/images/feature/grandeur-logo.webp"
       },
       {
         "id": "vyl1bziz0",
@@ -4855,7 +4921,8 @@
         ],
         "menu_id": "vyl1bziz0",
         "parent_id": "e3gza49s5",
-        "slug": "dimplex"
+        "slug": "dimplex",
+        "feature_image": "/images/feature/Dimplex-Logo-1.webp"
       },
       {
         "id": "h9a76c7tj",
@@ -4931,7 +4998,8 @@
         ],
         "menu_id": "h9a76c7tj",
         "parent_id": "e3gza49s5",
-        "slug": "athena-fire-tables-and-accessories"
+        "slug": "athena-fire-tables-and-accessories",
+        "feature_image": "/images/feature/athena-fireglass-and-accessories.webp"
       },
       {
         "id": "2gi31fhih",
@@ -5027,7 +5095,8 @@
         ],
         "menu_id": "2gi31fhih",
         "parent_id": "e3gza49s5",
-        "slug": "wppo"
+        "slug": "wppo",
+        "feature_image": "/images/feature/wppo-logo.webp"
       },
       {
         "id": "ntjkdsrz2",
@@ -5133,7 +5202,46 @@
         ],
         "menu_id": "ntjkdsrz2",
         "parent_id": "e3gza49s5",
-        "slug": "american-fyre-designs"
+        "slug": "american-fyre-designs",
+        "feature_image": "/images/feature/AmericanFyreDesigns.webp",
+        "collections": [
+          {
+            "id": 1,
+            "name": "Test",
+            "slug": "test",
+            "image": null,
+            "description": "",
+            "is_active": true,
+            "categories": [],
+            "brands": [],
+            "tags": [
+              "1 Burner"
+            ],
+            "created_at": "2025-06-26T08:47:51.422963Z",
+            "updated_at": "2025-06-26T08:47:51.422980Z",
+            "mb_uid": "phvj9nmdy",
+            "order": 1,
+            "mb_label": "AFD Sale"
+          },
+          {
+            "id": 1,
+            "name": "Test",
+            "slug": "test",
+            "image": null,
+            "description": "",
+            "is_active": true,
+            "categories": [],
+            "brands": [],
+            "tags": [
+              "1 Burner"
+            ],
+            "created_at": "2025-06-26T08:47:51.422963Z",
+            "updated_at": "2025-06-26T08:47:51.422980Z",
+            "mb_uid": "euewj15jr",
+            "order": 2,
+            "mb_label": "AFD Sale 2"
+          }
+        ]
       },
       {
         "id": "0oskyujjy",
@@ -5148,7 +5256,8 @@
         "children": [],
         "menu_id": "0oskyujjy",
         "parent_id": "e3gza49s5",
-        "slug": "delsol"
+        "slug": "delsol",
+        "feature_image": "/images/feature/delsol.webp"
       },
       {
         "id": "sxvmhow83",
@@ -5178,7 +5287,8 @@
         "children": [],
         "menu_id": "jryeoiba1",
         "parent_id": "e3gza49s5",
-        "slug": "onlyfire"
+        "slug": "onlyfire",
+        "feature_image": "/images/feature/onlyfyre.webp"
       },
       {
         "id": "3x9z4ivcq",
@@ -5208,7 +5318,8 @@
         "children": [],
         "menu_id": "1q4y6a0gy",
         "parent_id": "e3gza49s5",
-        "slug": "sedona"
+        "slug": "sedona",
+        "feature_image": "/images/feature/sedona-by-lynx.webp"
       },
       {
         "id": "edgt5v2qg",
@@ -5228,7 +5339,109 @@
     ],
     "menu_id": "e3gza49s5",
     "parent_id": "",
-    "slug": "brands"
+    "slug": "brands",
+    "feat_nav": [
+      {
+        "menu_id": "gakg8dz05",
+        "parent_id": "e3gza49s5",
+        "key": "American Fire Glass",
+        "name": "American Fire Glass",
+        "url": "american-fire-glass",
+        "slug": "american-fire-glass",
+        "origin_name": "American Fire Glass",
+        "price_visibility": "show",
+        "meta_title": "",
+        "meta_description": "",
+        "banner": {
+          "img": {
+            "src": null,
+            "alt": ""
+          },
+          "title": "",
+          "tag_line": ""
+        },
+        "page_contact_number": null,
+        "searchable": true,
+        "nav_visibility": true,
+        "nav_type": "brand",
+        "order": 0,
+        "id": "gakg8dz05",
+        "parentId": "e3gza49s5",
+        "depth": 1,
+        "index": 0,
+        "isLast": false,
+        "parent": null,
+        "feature_image": "/images/feature/AmericanFireGlass.webp"
+      },
+      {
+        "id": "vtnskp813",
+        "menu_id": "vtnskp813",
+        "parent_id": "",
+        "key": "American Fyre Designs",
+        "name": "American Fyre Designs",
+        "url": "american-fyre-designs",
+        "slug": "american-fyre-designs",
+        "origin_name": "American Fyre Designs",
+        "price_visibility": "hide",
+        "meta_title": "",
+        "meta_description": "",
+        "banner": {
+          "img": {
+            "src": null,
+            "alt": ""
+          },
+          "title": "",
+          "tag_line": ""
+        },
+        "page_contact_number": null,
+        "searchable": true,
+        "nav_visibility": true,
+        "nav_type": "brand",
+        "faqs": {
+          "visible": false,
+          "data": []
+        },
+        "order": 0,
+        "parentId": "gakg8dz05",
+        "depth": 2,
+        "index": 0,
+        "isLast": true,
+        "parent": null,
+        "feature_image": "/images/feature/AmericanFyreDesigns.webp"
+      },
+      {
+        "menu_id": "ysu2jgpcv",
+        "parent_id": "e3gza49s5",
+        "key": "AOG",
+        "name": "AOG",
+        "url": "aog",
+        "slug": "aog",
+        "origin_name": "AOG",
+        "price_visibility": "show",
+        "meta_title": "",
+        "meta_description": "",
+        "banner": {
+          "img": {
+            "src": null,
+            "alt": ""
+          },
+          "title": "",
+          "tag_line": ""
+        },
+        "page_contact_number": null,
+        "searchable": true,
+        "nav_visibility": true,
+        "nav_type": "brand",
+        "order": 2,
+        "id": "ysu2jgpcv",
+        "parentId": "e3gza49s5",
+        "depth": 1,
+        "index": 2,
+        "isLast": false,
+        "parent": null,
+        "feature_image": "/images/feature/AOG.webp"
+      }
+    ]
   },
   {
     "searchable": false,
