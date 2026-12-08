@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo } from "react";
+import UnavailableCartItems from "@/app/components/atom/UnavailableCartItems";
 import Link from "next/link";
 import CartListItem from "@/app/components/bbq-design/sections/cart/CartListItem";
 import CartOrderSummary from "@/app/components/bbq-design/sections/cart/CartOrderSummary";
@@ -139,6 +140,7 @@ export default function Cart() {
 
             <div className="flex flex-col lg:flex-row gap-4 lg:items-start">
               <div className="flex-1 min-w-0 flex flex-col gap-2">
+                <UnavailableCartItems />
                 {cartObject?.items?.map((item, idx) => (
                   <CartListItem key={`cart-item-${idx}-${item?.id}`} item={item} onItemCountUpdate={handleItemCountUpdate} />
                 ))}

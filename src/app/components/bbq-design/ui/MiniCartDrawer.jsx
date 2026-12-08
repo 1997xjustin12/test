@@ -1,5 +1,6 @@
 "use client";
 import { useMemo } from "react";
+import UnavailableCartItems from "@/app/components/atom/UnavailableCartItems";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -129,7 +130,7 @@ function MiniCartItem({ item, onNavigate }) {
 }
 
 export default function MiniCartDrawer({ open, onClose }) {
-  const { cartObject, cartItems, cartItemsCount, loadingCartItems } = useCart();
+  const { cartObject, cartItems, cartItemsCount, loadingCartItems, unavailableItems = [] } = useCart();
 
   const subtotal = useMemo(
     () =>
@@ -141,7 +142,7 @@ export default function MiniCartDrawer({ open, onClose }) {
   );
 
   const handleCheckout = () => {
-    if (cartItems.length === 0) return;
+    if (cartItems.length === 0 || unavailableItems.length > 0) return;
     pixelInitiateCheckout({ value: subtotal, numItems: cartItems.length });
     onClose();
     window.location.href = `${BASE_URL}/checkout`;
@@ -220,6 +221,7 @@ export default function MiniCartDrawer({ open, onClose }) {
             {/* Footer */}
             {cartItems.length > 0 && (
               <div className="border-t border-grate dark:border-white/10 px-5 py-4 flex-shrink-0">
+                <UnavailableCartItems compact className="mb-3" />
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-oswald text-sm font-bold uppercase tracking-wide text-char dark:text-ash">
                     Subtotal
@@ -235,7 +237,8 @@ export default function MiniCartDrawer({ open, onClose }) {
                 <button
                   type="button"
                   onClick={handleCheckout}
-                  className="w-full py-2.5 rounded-sm bg-ember hover:bg-ember-deep text-white font-oswald text-sm font-semibold uppercase tracking-wide transition-colors mb-2"
+                  disabled={unavailableItems.length > 0}
+                  className="disabled:opacity-50 disabled:cursor-not-allowed w-full py-2.5 rounded-sm bg-ember hover:bg-ember-deep text-white font-oswald text-sm font-semibold uppercase tracking-wide transition-colors mb-2"
                 >
                   Proceed to Checkout
                 </button>

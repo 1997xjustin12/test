@@ -712,6 +712,55 @@ export const CartProvider = ({ children }) => {
     [cartItems],
   );
 
+  // Cart items whose brand or collection has been excluded since they were
+  // added. The catalogue never offers them, but a saved cart keeps them, so
+  // the cart asks the server whenever the set of products in it changes. Keyed
+  // on the ids, not on the cart, so a quantity change doesn't ask again.
+  // Advisory: on any failure nothing is flagged and checkout refuses on its own.
+  const [unavailableIds, setUnavailableIds] = useState([]);
+  const cartIdsKey = useMemo(
+    () => [...new Set(cartItems.map((i) => String(i?.product_id ?? "")).filter(Boolean))].sort().join(","),
+    [cartItems],
+  );
+  useEffect(() => {
+    if (!cartIdsKey) {
+      setUnavailableIds([]);
+      return;
+    }
+    const controller = new AbortController();
+    fetch(`/api/cart/unavailable?ids=${encodeURIComponent(cartIdsKey)}`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : { unavailable: [] }))
+      .then((data) => setUnavailableIds(Array.isArray(data?.unavailable) ? data.unavailable.map(String) : []))
+      .catch(() => {});
+    return () => controller.abort();
+  }, [cartIdsKey]);
+
+  const unavailableItems = useMemo(
+    () => cartItems.filter((i) => unavailableIds.includes(String(i?.product_id))),
+    [cartItems, unavailableIds],
+  );
+
+  /** Removes every unavailable item in one cart update, like removeCartItem. */
+  const removeUnavailableItems = useCallback(async () => {
+    const cartObj = await getCart();
+    if (!cartObj || unavailableIds.length === 0) return;
+
+    const updated = (cartObj.items ?? []).filter((i) => !unavailableIds.includes(String(i?.product_id)));
+    let   newCart = await buildCartObject({ ...cartObj, items: updated, updated_at: new Date().toISOString() });
+
+    if (newCart?.is_abandoned) newCart = await resetAbandonedCart(newCart);
+
+    if (newCart.items.length === 0 && isLoggedIn) {
+      await userCartClose();
+    } else {
+      await saveCart(newCart);
+    }
+
+    setCart(newCart);
+    syncCartToCookie(newCart.items);
+    notifyCartUpdate();
+  }, [unavailableIds, getCart, buildCartObject, resetAbandonedCart, isLoggedIn, userCartClose, saveCart, notifyCartUpdate]);
+
   // ── Effects ────────────────────────────────────────────────────────────────
 
   // Keep refs in sync so abandoned-cart event callbacks always read the latest
@@ -821,6 +870,8 @@ export const CartProvider = ({ children }) => {
         increaseProductQuantity,
         mergeUserCartItems:      getUserCart,
         removeCartItem,
+        unavailableItems,
+        removeUnavailableItems,
         loadCart,
         addToCartLoading,
         abandonedCartUser,

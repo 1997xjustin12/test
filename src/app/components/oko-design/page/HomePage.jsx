@@ -7,6 +7,7 @@ import Products from "@/app/components/oko-design/sections/Products";
 import WhyCall from "@/app/components/oko-design/sections/WhyCall";
 import Reviews from "@/app/components/oko-design/sections/Reviews";
 import SeoBlock from "@/app/components/oko-design/sections/SeoBlock";
+import LatestBlogs from "@/app/components/oko-design/sections/LatestBlogs";
 
 // Homepage section order per the OKO design system / oko-homepage.html:
 // PromoStrip → Hero → Trust → Categories → BrandStrip → Products(deals)
@@ -23,6 +24,7 @@ function HomePage({ heroBg, initialProducts }) {
       <Products initialProducts={initialProducts} />
       <WhyCall />
       <Reviews />
+      <LatestBlogs />
       <SeoBlock />
     </div>
   );

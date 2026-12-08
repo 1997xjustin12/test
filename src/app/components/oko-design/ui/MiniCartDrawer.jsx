@@ -1,5 +1,6 @@
 "use client";
 import { useMemo } from "react";
+import UnavailableCartItems from "@/app/components/atom/UnavailableCartItems";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -123,7 +124,7 @@ function MiniCartItem({ item, onNavigate }) {
 }
 
 export default function MiniCartDrawer({ open, onClose }) {
-  const { cartObject, cartItems, cartItemsCount, loadingCartItems } = useCart();
+  const { cartObject, cartItems, cartItemsCount, loadingCartItems, unavailableItems = [] } = useCart();
 
   const subtotal = useMemo(
     () =>
@@ -135,7 +136,7 @@ export default function MiniCartDrawer({ open, onClose }) {
   );
 
   const handleCheckout = () => {
-    if (cartItems.length === 0) return;
+    if (cartItems.length === 0 || unavailableItems.length > 0) return;
     pixelInitiateCheckout({ value: subtotal, numItems: cartItems.length });
     onClose();
     window.location.href = `${BASE_URL}/checkout`;
@@ -213,6 +214,7 @@ export default function MiniCartDrawer({ open, onClose }) {
             {/* Footer */}
             {cartItems.length > 0 && (
               <div className="bg-oko-cream-dim dark:bg-oko-night-3 border-t border-oko-stone-line dark:border-oko-line-dark px-5 py-4 flex-shrink-0">
+                <UnavailableCartItems compact className="mb-3" />
                 <div className="flex items-baseline justify-between mb-1">
                   <span className="font-inter text-[14px] font-semibold text-oko-char dark:text-oko-cream">
                     Subtotal
@@ -228,7 +230,8 @@ export default function MiniCartDrawer({ open, onClose }) {
                 <button
                   type="button"
                   onClick={handleCheckout}
-                  className="w-full py-3 rounded-[2px] bg-oko-barn hover:bg-oko-barn-dark text-white font-inter font-semibold text-[13.5px] transition-colors mb-2"
+                  disabled={unavailableItems.length > 0}
+                  className="disabled:opacity-50 disabled:cursor-not-allowed w-full py-3 rounded-[2px] bg-oko-barn hover:bg-oko-barn-dark text-white font-inter font-semibold text-[13.5px] transition-colors mb-2"
                 >
                   Checkout
                 </button>

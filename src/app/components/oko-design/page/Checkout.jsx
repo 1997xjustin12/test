@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import UnavailableCartItems from "@/app/components/atom/UnavailableCartItems";
 import Link from "next/link";
 import AuthButtons from "@/app/components/molecule/AuthButtons";
 import useCheckout, { addressRows } from "@/app/components/checkout/useCheckout";
@@ -209,6 +210,7 @@ export default function Checkout() {
             Checkout
           </h1>
         </div>
+        <UnavailableCartItems className="mb-6" />
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6 items-start">
           <div>

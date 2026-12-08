@@ -27,6 +27,26 @@ import { STORE_ID } from "@/app/lib/store";
 const BASE = () => process.env.NEXT_SOLANA_BACKEND_URL;
 
 /**
+ * What the backend's `store` filter needs: the brand's bare domain, not its id.
+ *
+ * The filter is a substring match on each post's `store_domain`, not a store
+ * id. Sending STORE_ID only ever worked for Solana, and by luck: "solana" is
+ * inside "https://solanafireplaces.com". OKO's 343 posts are tagged
+ * "https://staging.outdoorkitchenoutlet.com", which "oko" isn't part of, so
+ * OKO showed no blog at all (found 8 Dec 2026). Nor is NEXT_PUBLIC_STORE_DOMAIN
+ * usable as-is: "https://www.outdoorkitchenoutlet.com" isn't a substring of
+ * the staging domain either and also returns nothing. The bare registrable
+ * domain matches posts tagged with the live, www or staging host alike, and
+ * still never another brand's.
+ */
+const BLOG_STORE_DOMAINS = {
+  solana: "solanafireplaces.com",
+  bbq: "bbqgrilloutlet.com",
+  oko: "outdoorkitchenoutlet.com",
+};
+const BLOG_STORE = BLOG_STORE_DOMAINS[STORE_ID] ?? STORE_ID;
+
+/**
  * The blogs endpoint authenticates with the collections key, not the general
  * backend key — the latter returns 401 here. Verified against the live API.
  */
@@ -160,8 +180,12 @@ const WORDPRESS_FALLBACK_CATEGORY_IDS = { solana: 2, bbq: 4 };
 /** WordPress's per-request maximum; covers all 50 posts in one call. */
 const WORDPRESS_PAGE_SIZE = 100;
 
-/** How many backend posts the merged listing reads before combining. */
-const BACKEND_MERGE_LIMIT = 200;
+/**
+ * How many backend posts the merged listing reads before combining. Was 200;
+ * OKO alone has 343 (8 Dec 2026), and anything past the cap silently dropped
+ * out of the listing. 50 per request, each cached for an hour.
+ */
+const BACKEND_MERGE_LIMIT = 1000;
 
 async function wordpressFetch(path) {
   try {
@@ -286,7 +310,7 @@ async function getAllBackendPosts({ search, ordering }) {
   const posts = [];
   for (let page = 1; posts.length < BACKEND_MERGE_LIMIT; page += 1) {
     const params = new URLSearchParams({
-      store: STORE_ID,
+      store: BLOG_STORE,
       page: String(page),
       page_size: String(MAX_PAGE_SIZE),
       ordering: normalizeOrdering(ordering),
@@ -384,7 +408,7 @@ export async function getBlogs({
   }
 
   const params = new URLSearchParams({
-    store: STORE_ID,
+    store: BLOG_STORE,
     page: String(resolvedPage),
     page_size: String(resolvedPageSize),
     ordering: normalizeOrdering(ordering),
@@ -435,7 +459,7 @@ export async function getBlog(slug) {
   if (!slug || typeof slug !== "string") return null;
 
   const { ok, status, data } = await backendFetch(
-    `/api/blogs/${encodeURIComponent(slug.trim())}/?store=${encodeURIComponent(STORE_ID)}`,
+    `/api/blogs/${encodeURIComponent(slug.trim())}/?store=${encodeURIComponent(BLOG_STORE)}`,
   );
 
   if (ok && data) return data;

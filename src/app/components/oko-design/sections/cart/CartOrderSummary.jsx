@@ -26,7 +26,7 @@ const SavingsBanner = ({ savings, shipping_cost }) => (
 
 function CartOrderSummary({ checkoutButton = true }) {
   const { loading, user } = useAuth();
-  const { cartObject, cartItems } = useCart();
+  const { cartObject, cartItems, unavailableItems = [] } = useCart();
 
   const order_summary = useMemo(() => {
     const items = (cartObject?.items || []).map(i => formatProduct(i, "cart_item"));
@@ -47,6 +47,7 @@ function CartOrderSummary({ checkoutButton = true }) {
 
   const handleCheckout = (e) => {
     e.preventDefault();
+    if (unavailableItems.length > 0) return;
     if (cartItems.length === 0) {
       alert("You don't have items in your cart yet.");
       return;
@@ -116,7 +117,8 @@ function CartOrderSummary({ checkoutButton = true }) {
           <div className="mt-5">
             <button
               onClick={handleCheckout}
-              className="w-full py-3 bg-oko-barn hover:bg-oko-barn-dark text-white font-inter font-semibold text-[13.5px] rounded-[2px] transition-colors"
+              disabled={unavailableItems.length > 0}
+              className="disabled:opacity-50 disabled:cursor-not-allowed w-full py-3 bg-oko-barn hover:bg-oko-barn-dark text-white font-inter font-semibold text-[13.5px] rounded-[2px] transition-colors"
             >
               Proceed to checkout
             </button>

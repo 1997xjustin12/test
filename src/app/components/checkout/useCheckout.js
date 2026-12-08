@@ -136,6 +136,7 @@ export default function useCheckout() {
     cartItems,
     createAbandonedCart,
     abandonedCartUser,
+    unavailableItems = [],
   } = useCart();
   const [formError, setFormError] = useState(null);
   // Set when an order was created but came back without a payment link.
@@ -334,7 +335,9 @@ export default function useCheckout() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (isSubmitting) return;
+    // Items excluded since they were added: the cart lists them, and the
+    // server would refuse the order anyway.
+    if (isSubmitting || unavailableItems.length > 0) return;
     setIsSubmitting(true);
     setFormError(null);
 
@@ -520,7 +523,7 @@ export default function useCheckout() {
     formError,
     placedOrder,
     isSubmitting,
-    canSubmit: Boolean(cartItems?.length) && !isSubmitting && !placedOrder,
+    canSubmit: Boolean(cartItems?.length) && !isSubmitting && !placedOrder && unavailableItems.length === 0,
     loading,
     isLoggedIn,
     user,
