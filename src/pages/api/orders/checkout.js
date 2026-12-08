@@ -1,4 +1,5 @@
 import { backendHeaders, forwardRetryAfter } from "@/app/lib/backend-headers";
+import { excludedItemsRefusal } from "@/app/lib/checkout/excluded-items";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -6,6 +7,12 @@ export default async function handler(req, res) {
       .status(405)
       .json({ success: false, message: "Method Not Allowed" });
   }
+
+  // Same backstop as /api/checkout/place-order: this older route forwards
+  // straight to the backend's checkout, so without it an excluded product could
+  // still be ordered here. See lib/checkout/excluded-items.js.
+  const refusal = await excludedItemsRefusal(req.body?.items);
+  if (refusal) return res.status(refusal.status).json({ ...refusal.body, message: refusal.body.error });
 
   try {
     const url = `${process.env.NEXT_SOLANA_BACKEND_URL}/api/orders/checkout`;

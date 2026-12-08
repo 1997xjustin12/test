@@ -1,5 +1,6 @@
 import { withRateLimit } from "@/app/lib/rate-limit";
 import { ES_INDEX } from "../../../app/lib/helpers";
+import { getCatalogExclusions } from "@/app/lib/catalog-exclusions";
 
 //  this hook is used for searching products
 async function handler(req, res) {
@@ -27,11 +28,18 @@ async function handler(req, res) {
       product_ids = [product_ids];
     }
 
+    // "Buy again" on the orders page loads its products here, so without the
+    // exclusions an old order put an excluded brand straight back in the cart.
+    const { brands, collections } = await getCatalogExclusions();
     const new_body = {
       size: 100,
       query: {
-        terms: {
-          product_id: product_ids,
+        bool: {
+          filter: [{ terms: { product_id: product_ids } }],
+          must_not: [
+            { terms: { "brand.keyword": brands } },
+            { terms: { "collections.name.keyword": collections } },
+          ],
         },
       },
     };

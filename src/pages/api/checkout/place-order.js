@@ -1,6 +1,7 @@
 import { RECAPTCHA_BYPASSED } from "@/app/lib/recaptcha";
 import { checkoutMessage, getCheckoutState } from "@/app/lib/checkout-availability";
 import { placeOrder } from "@/app/lib/checkout/place-order";
+import { excludedItemsRefusal } from "@/app/lib/checkout/excluded-items";
 import { backendHeaders } from "@/app/lib/backend-headers";
 
 /**
@@ -101,6 +102,11 @@ export default async function handler(req, res) {
       error: "We couldn't place your order right now. Please contact us to complete your order.",
     });
   }
+
+  // Excluded brands are ones we can't support, so they must not sell however
+  // they reached the cart. See lib/checkout/excluded-items.js.
+  const refusal = await excludedItemsRefusal(req.body?.items);
+  if (refusal) return res.status(refusal.status).json(refusal.body);
 
   // Only a bearer token is forwarded: a logged-in shopper's order is theirs.
   const header = req.headers.authorization;

@@ -108,6 +108,13 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  // Also checked in the page, but by then loading.jsx has streamed a 200 and
+  // the 404 can only replace the body: an excluded product answered 200 with
+  // its own name as the title (seen 8 Dec 2026). Metadata resolves before the
+  // response starts for crawlers, so failing here gives them a real 404.
+  const { brands: excludedBrands } = await getCatalogExclusions();
+  if (isExcludedProductBrand(product?.brand, excludedBrands)) notFound();
+
   const seoDesc = fixMojibake(product?.seo?.description)?.trim();
   const bodyDesc = stripHtml(fixMojibake(product?.body_html || "")).trim();
   // Skip seo.description if it contains the generic Shopify pricing template.

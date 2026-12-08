@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { fetchProduct } from "@/app/lib/fn_server";
 import { formatProduct } from "@/app/lib/helpers";
 import { withRouteRateLimit } from "@/app/lib/rate-limit";
+import { getCatalogExclusions, isExcludedProductBrand } from "@/app/lib/catalog-exclusions";
 
 /**
  * GET /api/chat/products?handles=a,b,c — resolve product handles for the chat
@@ -42,11 +43,21 @@ async function handler(request) {
     return NextResponse.json({ products: [] });
   }
 
+  // fetchProduct looks a handle up without the catalogue exclusions, and these
+  // cards carry an add-to-cart, so an excluded brand the assistant recommends
+  // would go straight into the cart. Dropped as if it didn't exist.
+  const { brands: excludedBrands, collections: excludedCollections } =
+    await getCatalogExclusions();
+  const isExcluded = (product) =>
+    isExcludedProductBrand(product?.brand, excludedBrands) ||
+    (Array.isArray(product?.collections) &&
+      product.collections.some((c) => excludedCollections.includes(c?.name)));
+
   const resolved = await Promise.all(
     handles.map(async (handle) => {
       try {
         const product = await fetchProduct(handle);
-        if (!product) return null;
+        if (!product || isExcluded(product)) return null;
 
         // "cart_item" is the shape addToCart already consumes elsewhere, so the
         // card's button hands the cart exactly what a product page would.
