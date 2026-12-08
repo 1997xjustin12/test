@@ -1,7 +1,6 @@
 import { unstable_cache } from "next/cache";
-import { readOrDegrade } from "@/app/lib/upstream";
 import { keys, redis } from "@/app/lib/redis";
-import { exclude_brands, exclude_collections } from "@/app/lib/helpers";
+import snapshot from "@/app/data/catalog-exclusions.snapshot.json";
 
 /**
  * Brands and collections suppressed across the whole catalogue.
@@ -19,10 +18,24 @@ import { exclude_brands, exclude_collections } from "@/app/lib/helpers";
  * storefronts — which also means an edit here changes all three, and the admin
  * screen says so.
  *
- * The static arrays remain in helpers.js as the fallback beneath this. If Redis
- * is empty or unreachable the old list still applies, so the failure mode is a
- * stale exclusion list rather than every suppressed brand reappearing on
- * production at once.
+ * WHY THE FALLBACK MATTERS. A brand is excluded because we can no longer
+ * support it, so it must not be sold. If a Redis outage made the list read as
+ * empty, every unsupported brand would be back on sale on all three sites at
+ * once. So the list never fails open:
+ *
+ *   1. Redis, the live list the admin edits.
+ *   2. If Redis fails, times out or has no record: everything excluded by
+ *      EITHER this instance's last live read OR the bundled snapshot.
+ *   3. On a cold instance with no live read yet: the bundled snapshot.
+ *
+ * The bundled snapshot (src/app/data/catalog-exclusions.snapshot.json) is
+ * refreshed from Redis by scripts/snapshot-catalog-exclusions.mjs, which runs
+ * as `prebuild`, so each deploy carries the list as it was at build time.
+ * Taking the union in step 2 errs toward hiding: a brand re-included since the
+ * last deploy stays hidden during an outage, and a brand excluded since then
+ * stays hidden too. Hiding a supported brand for a few minutes is the cheap
+ * mistake; selling an unsupported one is not. See
+ * docs/reference/catalog-exclusions.md.
  */
 
 /** Shared by all brands — no storeKey(). See the note above. */
@@ -31,10 +44,19 @@ export const CATALOG_EXCLUSIONS_KEY = "catalog_exclusions";
 /** Cache tag, so a save busts every read immediately. */
 export const CATALOG_EXCLUSIONS_TAG = "catalog-exclusions";
 
-/** The pre-Redis lists, still the fallback and the seed for a first save. */
+/**
+ * The lists bundled with this build: the fallback, and the seed for a first
+ * save. Frozen so no caller can edit the fallback in place.
+ */
 export const DEFAULT_EXCLUSIONS = Object.freeze({
-  brands: exclude_brands,
-  collections: exclude_collections,
+  brands: Object.freeze([...(snapshot.brands ?? [])]),
+  collections: Object.freeze([...(snapshot.collections ?? [])]),
+});
+
+/** When the bundled lists were last saved in the admin, and when bundled. */
+export const SNAPSHOT_INFO = Object.freeze({
+  updatedAt: snapshot.updatedAt ?? null,
+  snapshotAt: snapshot.snapshotAt ?? null,
 });
 
 /** Trimmed, de-duplicated, empties dropped. Order is preserved for the UI. */
@@ -44,23 +66,26 @@ export function normalizeList(value) {
 }
 
 /**
- * The live exclusion lists.
+ * The live exclusion lists, straight from Redis.
  *
- * A stored array wins even when it is empty — that is the admin saying "exclude
- * nothing", and it must not be mistaken for "nothing saved yet". Only a missing
- * record or an unusable one falls back to the defaults, which is why the check
- * is Array.isArray rather than a truthiness test on length.
+ * A stored array wins even when it is empty: that is the admin saying "exclude
+ * nothing", and it must not be mistaken for "nothing saved yet", which is why
+ * the check is Array.isArray rather than a truthiness test on length.
+ *
+ * A missing or unusable record THROWS instead of returning the defaults. A
+ * missing key is a Redis problem (it is what production saw after the move to
+ * the self-hosted server), so it takes the same fail-safe path as an outage.
+ * A thrown read is not cached, so the key is picked up as soon as it is back.
  */
 const readCatalogExclusions = unstable_cache(
   async () => {
     const stored = await redis.get(CATALOG_EXCLUSIONS_KEY);
-    if (!stored || typeof stored !== "object") return { ...DEFAULT_EXCLUSIONS };
-
-    return {
-      brands: normalizeList(stored.brands) ?? DEFAULT_EXCLUSIONS.brands,
-      collections:
-        normalizeList(stored.collections) ?? DEFAULT_EXCLUSIONS.collections,
-    };
+    const brands = normalizeList(stored?.brands);
+    const collections = normalizeList(stored?.collections);
+    if (!brands || !collections) {
+      throw new Error(`"${CATALOG_EXCLUSIONS_KEY}" is missing or malformed in Redis`);
+    }
+    return { brands, collections };
   },
   // No STORE_ID in the cache key, unlike store-settings: one list serves every
   // brand, so one cache entry should too.
@@ -68,20 +93,50 @@ const readCatalogExclusions = unstable_cache(
   { revalidate: 86400, tags: [CATALOG_EXCLUSIONS_TAG] },
 );
 
+/** Everything either set of lists excludes. */
+export const unionExclusions = (a, b) => ({
+  brands: [...new Set([...(a?.brands ?? []), ...(b?.brands ?? [])])],
+  collections: [...new Set([...(a?.collections ?? []), ...(b?.collections ?? [])])],
+});
+
+/** This instance's last successful read from Redis. */
+let lastLive = null;
+let lastLoggedAt = 0;
+
 /**
- * The exclusion lists, or the safest answer available.
+ * The exclusion lists, never failing open. See the note at the top.
  *
- * Failing to the built-in list is deliberate: empty lists would republish every
- * suppressed brand across all three storefronts the moment Redis blinked. What
- * changed is where that decision is made. Catching inside unstable_cache stored
- * the fallback, so one blip ignored the admin's saved lists for 24 hours; now
- * the read fails out of the cache, nothing is written, and this instance's last
- * good answer is preferred over the built-in list. See lib/upstream.js.
+ * The catch is outside unstable_cache on purpose: catching inside it would
+ * cache the fallback for 24 hours after one blip. It has its own fallback
+ * rather than readOrDegrade, because the answer here is not "last good OR the
+ * fallback" but both at once.
+ *
+ * `source` says which path answered ("redis" or "fallback"), for the admin
+ * screen and for logs.
  */
-export const getCatalogExclusions = () =>
-  readOrDegrade("catalog-exclusions", readCatalogExclusions, {
-    ...DEFAULT_EXCLUSIONS,
-  });
+export async function getCatalogExclusions() {
+  try {
+    const live = await readCatalogExclusions();
+    lastLive = live;
+    return { ...live, source: "redis" };
+  } catch (error) {
+    const now = Date.now();
+    if (now - lastLoggedAt > 60_000) {
+      lastLoggedAt = now;
+      console.error(
+        `[catalog-exclusions] Redis read failed, serving ${lastLive ? "last live read + bundled snapshot" : "bundled snapshot"}:`,
+        error?.message || error,
+      );
+    }
+    return { ...unionExclusions(lastLive, DEFAULT_EXCLUSIONS), source: "fallback" };
+  }
+}
+
+/** Test seam: forget this instance's last live read. */
+export function forgetLastLiveExclusions() {
+  lastLive = null;
+  lastLoggedAt = 0;
+}
 
 /** Writes both lists. Callers are responsible for busting the cache tag. */
 export async function saveCatalogExclusions({ brands, collections } = {}) {

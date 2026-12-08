@@ -1,5 +1,6 @@
 import { STORE_CONTACT } from "@/app/lib/store_constants";
 import { STORE_THEME } from "@/app/lib/store";
+import exclusionsSnapshot from "@/app/data/catalog-exclusions.snapshot.json";
 
 /**
  * The site's origin with no trailing slash, so `${BASE_URL}/path` is always
@@ -605,11 +606,12 @@ export function debounce(fn, delay = 300) {
   };
 }
 
-//  varaible used to exclude products by brand from displaying on the app
-export const exclude_brands = ["Cedar Creek Fireplaces", "American Fire Glass", "Bull Outdoor Products", "Sole Gourmet"];
-
-//  varaible used to exclude products by collections from displaying on the app
-export const exclude_collections = ["Dimplex Fireplace Accessories"];
+// The bundled copy of the catalogue exclusions (the fallback when Redis fails).
+// The live lists are in Redis: server code must use getCatalogExclusions() in
+// lib/catalog-exclusions.js. These two only serve code that can't reach Redis,
+// and are kept in step with it by scripts/snapshot-catalog-exclusions.mjs.
+export const exclude_brands = exclusionsSnapshot.brands;
+export const exclude_collections = exclusionsSnapshot.collections;
 
 //  varaible used to sort products up using the collections defined in this array
 export const main_products = [

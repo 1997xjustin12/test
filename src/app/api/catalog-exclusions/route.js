@@ -5,6 +5,7 @@ import { fetchBrands } from "@/app/lib/fn_server";
 import {
   CATALOG_EXCLUSIONS_TAG,
   DEFAULT_EXCLUSIONS,
+  SNAPSHOT_INFO,
   getCatalogExclusions,
   normalizeList,
   saveCatalogExclusions,
@@ -53,6 +54,12 @@ async function guard(request) {
   return fail("Unauthorized", 401);
 }
 
+const sameList = (a = [], b = []) => {
+  const x = [...a].sort();
+  const y = [...b].sort();
+  return x.length === y.length && x.every((v, i) => v === y[i]);
+};
+
 export async function GET(request) {
   const denied = await guard(request);
   if (denied) return denied;
@@ -83,6 +90,16 @@ export async function GET(request) {
     ...current,
     options,
     defaults: DEFAULT_EXCLUSIONS,
+    // The bundled copy the storefront falls back on if Redis fails. It is
+    // refreshed at build time, so after a save it lags until the next deploy;
+    // the screen says so rather than letting anyone assume the fallback moved.
+    snapshot: {
+      ...SNAPSHOT_INFO,
+      inSync:
+        current.source === "redis" &&
+        sameList(current.brands, DEFAULT_EXCLUSIONS.brands) &&
+        sameList(current.collections, DEFAULT_EXCLUSIONS.collections),
+    },
     // Global on purpose; the UI warns with it rather than hardcoding the claim.
     shared: true,
   });

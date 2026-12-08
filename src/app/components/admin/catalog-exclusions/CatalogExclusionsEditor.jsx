@@ -115,6 +115,8 @@ export default function CatalogExclusionsEditor() {
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(null);
   const [error, setError] = useState(null);
+  // Where the lists came from, and whether the bundled fallback matches them.
+  const [health, setHealth] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -124,6 +126,7 @@ export default function CatalogExclusionsEditor() {
       setBrands(data.brands || []);
       setCollections(data.collections || []);
       setOptions(data.options || []);
+      setHealth({ source: data.source, snapshot: data.snapshot });
       setDirty(false);
     } catch (e) {
       setError(e?.message || "Couldn't load the exclusion lists.");
@@ -189,6 +192,29 @@ export default function CatalogExclusionsEditor() {
           it.
         </span>
       </div>
+
+      {health?.source === "fallback" && (
+        <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>
+            <strong>The settings database couldn&apos;t be read.</strong> The
+            lists below are the built-in fallback, which the storefront is
+            enforcing right now so excluded brands stay hidden. Saving may fail
+            until the database is back.
+          </span>
+        </div>
+      )}
+
+      {health?.source === "redis" && health.snapshot && !health.snapshot.inSync && (
+        <div className="flex items-start gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-sm text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>
+            The built-in fallback, used only if the settings database fails, is
+            older than these lists and catches up on the next deploy. Until
+            then, an outage would hide everything either version hides.
+          </span>
+        </div>
+      )}
 
       {error && (
         <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
