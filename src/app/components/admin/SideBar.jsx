@@ -26,6 +26,7 @@ import {
   Trash2,
   Bot,
   EyeOff,
+  HeartPulse,
   X,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -73,7 +74,10 @@ const NAV_GROUPS = [
   },
   {
     label: "Maintenance",
-    items: [{ name: "Cache", url: "/admin/cache", icon: Trash2 }],
+    items: [
+      { name: "Health", url: "/admin/health", icon: HeartPulse },
+      { name: "Cache", url: "/admin/cache", icon: Trash2 },
+    ],
   },
 ];
 
