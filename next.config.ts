@@ -166,6 +166,10 @@ const config: NextConfig = {
     },
   },
   experimental: {
+    // Media library uploads (lib/media-actions.js) send one file per Server
+    // Action call, up to 4 MB. The default 1 MB body limit would refuse most
+    // photos; Vercel caps request bodies at 4.5 MB whatever this says.
+    serverActions: { bodySizeLimit: "4.5mb" },
     optimizeCss: true,
     optimizePackageImports: [
       "@heroicons/react",

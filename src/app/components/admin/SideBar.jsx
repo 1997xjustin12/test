@@ -27,6 +27,7 @@ import {
   Bot,
   EyeOff,
   HeartPulse,
+  Images,
   X,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -46,6 +47,7 @@ const NAV_GROUPS = [
   {
     label: "Content",
     items: [
+      { name: "Media", url: "/admin/media", icon: Images },
       { name: "Homepage", url: "/admin/home-page", icon: LayoutTemplate },
       { name: "Header", url: "/admin/header", icon: PanelTop },
       { name: "Footer", url: "/admin/footer", icon: PanelBottom },
