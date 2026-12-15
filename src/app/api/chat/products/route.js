@@ -57,7 +57,9 @@ async function handler(request) {
     handles.map(async (handle) => {
       try {
         const product = await fetchProduct(handle);
-        if (!product || isExcluded(product)) return null;
+        // Unpublished too (draft, archived, hidden from the store): its product
+        // page is a 404, so a card would link nowhere and sell it anyway.
+        if (!product || isExcluded(product) || product.published !== true) return null;
 
         // "cart_item" is the shape addToCart already consumes elsewhere, so the
         // card's button hands the cart exactly what a product page would.

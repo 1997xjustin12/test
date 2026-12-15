@@ -73,6 +73,18 @@ const getFaqContent = unstable_cache(
   { tags: ["pdp", "pdp-faqs"], revalidate: 86400 },
 );
 
+/**
+ * Only published products have a page. The catalogue index holds every
+ * product the store has ever had: on 15 Dec 2026, 1,593 of its 6,736 were
+ * unpublished (820 drafts, 422 archived, ~350 active in Shopify but not
+ * published to the store). Listings, search and the sitemap already ask for
+ * `published: true`, but this page looked a product up by handle alone, so
+ * any of them still rendered, and sold, from a direct link or an old URL.
+ *
+ * Strictly `=== true`: a record without the flag is not known to be for sale.
+ */
+const isPublished = (product) => product?.published === true;
+
 // Helper function to strip HTML tags
 function stripHtml(html) {
   if (!html) return "";
@@ -114,6 +126,8 @@ export async function generateMetadata({ params }) {
   // response starts for crawlers, so failing here gives them a real 404.
   const { brands: excludedBrands } = await getCatalogExclusions();
   if (isExcludedProductBrand(product?.brand, excludedBrands)) notFound();
+  // Same reason: an unpublished product gets a real 404, not a 200 with its name.
+  if (!isPublished(product)) notFound();
 
   const seoDesc = fixMojibake(product?.seo?.description)?.trim();
   const bodyDesc = stripHtml(fixMojibake(product?.body_html || "")).trim();
@@ -204,7 +218,8 @@ export default async function ProductPage({ params }) {
   const product_id = product?.product_id;
   const ymal_products = await getYMALProducts();
 
-  if (!product || !product_id) {
+  // Missing, or not published (draft, archived, or hidden from the store).
+  if (!product || !product_id || !isPublished(product)) {
     notFound();
   }
 
