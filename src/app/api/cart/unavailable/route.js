@@ -5,7 +5,8 @@ import { findExcludedProducts } from "@/app/lib/checkout/excluded-items";
 /**
  * GET /api/cart/unavailable?ids=1,2,3 -> { unavailable: ["2"] }
  *
- * Which cart items belong to an excluded brand or collection, so the cart can
+ * Which cart items belong to an excluded brand or collection, or are no longer
+ * published (draft, archived, hidden), so the cart can
  * say so before the shopper reaches checkout. Items saved in a cart before
  * their brand was excluded are the reason: nothing else re-checks them.
  *

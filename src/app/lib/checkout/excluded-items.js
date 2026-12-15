@@ -13,7 +13,9 @@ import { getCatalogExclusions } from "@/app/lib/catalog-exclusions";
  * production on 8 December 2026 (docs/reference/catalog-exclusions.md).
  *
  * This looks the ordered ids up in the catalogue and reports any that belong
- * to an excluded brand or collection. It throws when the catalogue can't be
+ * to an excluded brand or collection, or that aren't published (draft,
+ * archived, or hidden from the store) — the same rule the product page and the
+ * chat apply, added 15 Dec 2026. It throws when the catalogue can't be
  * read: an excluded brand is one we can't support, so the caller refuses the
  * order rather than letting it through unchecked.
  */
@@ -30,7 +32,8 @@ export const orderProductIds = (items) =>
   )];
 
 /**
- * Which of `ids` are excluded: [{ product_id, title, brand }].
+ * Which of `ids` can't be sold: [{ product_id, title, brand, reason }], where
+ * reason is "unpublished" or "excluded".
  *
  * An id the catalogue doesn't know is not reported. It can't be matched to a
  * brand, and the backend already refuses ids it can't resolve.
@@ -39,7 +42,13 @@ export async function findExcludedProducts(ids) {
   if (!ids?.length) return [];
 
   const { brands, collections } = await getCatalogExclusions();
-  if (!brands.length && !collections.length) return [];
+  // Unpublished applies whatever the exclusion lists hold, so there is always
+  // a lookup now. product_id is unique in the index (checked 15 Dec 2026), so
+  // one unpublished document means the product itself is unpublished.
+  const unpublished = { bool: { must_not: [{ term: { published: true } }] } };
+  const should = [unpublished];
+  if (brands.length) should.push({ terms: { "brand.keyword": brands } });
+  if (collections.length) should.push({ terms: { "collections.name.keyword": collections } });
 
   const response = await fetch(`${process.env.NEXT_ES_URL}/${ES_INDEX}/_search`, {
     method: "POST",
@@ -51,14 +60,11 @@ export async function findExcludedProducts(ids) {
     },
     body: JSON.stringify({
       size: ids.length,
-      _source: ["product_id", "title", "brand", "collections.name"],
+      _source: ["product_id", "title", "brand", "published"],
       query: {
         bool: {
           filter: [{ terms: { product_id: ids } }],
-          should: [
-            { terms: { "brand.keyword": brands } },
-            { terms: { "collections.name.keyword": collections } },
-          ],
+          should,
           minimum_should_match: 1,
         },
       },
@@ -72,6 +78,7 @@ export async function findExcludedProducts(ids) {
     product_id: p?.product_id,
     title: p?.title || `Product ${p?.product_id}`,
     brand: p?.brand ?? null,
+    reason: p?.published === true ? "excluded" : "unpublished",
   }));
 }
 
@@ -100,7 +107,7 @@ export async function excludedItemsRefusal(items, log = console) {
   }
   if (!excluded.length) return null;
 
-  log.warn?.("[checkout] refused excluded items:", excluded.map((p) => `${p.product_id} (${p.brand})`).join(", "));
+  log.warn?.("[checkout] refused excluded items:", excluded.map((p) => `${p.product_id} (${p.reason === "unpublished" ? "unpublished" : p.brand})`).join(", "));
   return {
     status: 409,
     body: {
