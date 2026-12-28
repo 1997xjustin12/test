@@ -28,6 +28,7 @@ import {
   EyeOff,
   HeartPulse,
   Images,
+  Layers,
   X,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -61,6 +62,7 @@ const NAV_GROUPS = [
     label: "SEO",
     items: [
       { name: "Page SEO", url: "/admin/page-seo", icon: Globe },
+      { name: "Collections", url: "/admin/collections", icon: Layers },
       { name: "XML Feeds", url: "/admin/xml-feeds", icon: Rss },
     ],
   },

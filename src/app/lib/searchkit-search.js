@@ -200,6 +200,18 @@ export async function runSearchkit(body) {
       }
     }
 
+    // A /collections/<slug> page: collection:<id>:<filter_type>:collections/<slug>.
+    // By id rather than name — seven collection names are shared by two
+    // collections, and a name containing ":" would split the filter string.
+    // A malformed id matches nothing rather than falling through to the
+    // whole catalogue. See docs/reference/collection-pages.md §4.3.
+    if (filter_key === "collection") {
+      const collectionId = Number(filter_value);
+      filter_query.push({
+        term: { "collections.id": Number.isInteger(collectionId) ? collectionId : -1 },
+      });
+    }
+
     const data = body;
     let results = null;
 

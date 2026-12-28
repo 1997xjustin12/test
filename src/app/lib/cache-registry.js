@@ -59,6 +59,17 @@ export const CACHE_GROUPS = [
     shared: false,
   },
   {
+    id: "collections",
+    label: "Collection pages",
+    blurb:
+      "The backend collection list and each collection's SEO config, behind /collections/<slug> and the sitemap's collection URLs. Products come from the Category & collection pages group.",
+    tags: ["collections"],
+    paths: [["/collections/[collection_slug]", "page"]],
+    redis: [],
+    ttl: "1h (pages: 24h)",
+    shared: false,
+  },
+  {
     id: "pdp",
     label: "Product pages",
     blurb:

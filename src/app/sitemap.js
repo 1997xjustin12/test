@@ -13,6 +13,7 @@ const getStoredMenu = unstable_cache(
 );
 import { getAllBlogPosts } from "./lib/blogs";
 import { BASE_URL } from "@/app/lib/helpers";
+import { collectionPath, getIndexableCollections } from "./lib/collections";
 
 /**
  * Every blog post for this brand. The sitemap listed /blogs but never the
@@ -202,6 +203,21 @@ async function fetchAllCategories() {
   }
 }
 
+/**
+ * Collection pages this brand indexes: owned here, SEO copy written, with
+ * products. A collection owned by another brand is never listed here — the
+ * same products on three domains would compete as duplicates. See
+ * docs/reference/collection-pages.md §5.1.
+ */
+async function fetchCollectionPages() {
+  try {
+    return await getIndexableCollections();
+  } catch (error) {
+    console.error("sitemap: collection fetch FAILED — the sitemap will contain no collection URLs.", error?.message || error);
+    return [];
+  }
+}
+
 export default async function sitemap() {
   const { brands: excludedBrands, collections: excludedCollections } =
     await getCatalogExclusions();
@@ -242,11 +258,12 @@ export default async function sitemap() {
   }));
 
   // Fetch dynamic data
-  const [products, menuPages, categories, blogPosts] = await Promise.all([
+  const [products, menuPages, categories, blogPosts, collections] = await Promise.all([
     fetchAllProducts({ excludedBrands, excludedCollections }),
     fetchMenuPages(excludedBrands),
     fetchAllCategories(),
     fetchBlogPosts(),
+    fetchCollectionPages(),
   ]);
 
   // Product URLs
@@ -275,6 +292,13 @@ export default async function sitemap() {
       priority: 0.7,
     }));
 
+  const collectionUrls = collections.map((c) => ({
+    url: `${BASE_URL}${collectionPath(c.slug)}`,
+    lastModified: c.updated_at || new Date().toISOString(),
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
   // Combine all URLs
   return [
     ...staticRoutes,
@@ -288,6 +312,7 @@ export default async function sitemap() {
         priority: 0.6,
       })),
     ...categoryUrls,
+    ...collectionUrls,
     ...productUrls,
   ];
 }

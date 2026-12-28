@@ -728,9 +728,16 @@ function ProductsSectionV2({
   filterType = null,
   initialFilterString = "",
   initialHits = null,
+  // The server's filter is final: skip resolving one from the menu. For
+  // listings that are not menu entries (/collections/<slug>); without it the
+  // effect below finds no menu item and resets the grid to the whole catalogue.
+  lockedFilter = false,
+  // With lockedFilter, stands in for the menu entry: the grid reads its
+  // filter_type (facet set) and contact_number (call-for-price cards).
+  lockedDetails = null,
 }) {
   const { categories, flatCategories } = useSolanaCategories();
-  const [pageDetails, setPageDetails] = useState(null);
+  const [pageDetails, setPageDetails] = useState(lockedFilter ? lockedDetails : null);
   // Suppress server hits when URL already has active params to avoid a
   // wrong-results flash before InstantSearch resolves the filtered query.
   const activeHits =
@@ -771,6 +778,7 @@ function ProductsSectionV2({
   );
 
   useEffect(() => {
+    if (lockedFilter) return;
     if (!category) {
       setPageDetails(null);
       setFilterString((prev) => (prev !== "" ? "" : prev));
@@ -815,7 +823,7 @@ function ProductsSectionV2({
     }
 
     setFilterString((prev) => (prev !== result ? result : prev));
-  }, [category, flatCategories, categories]);
+  }, [category, flatCategories, categories, lockedFilter]);
 
   return (
     <>
