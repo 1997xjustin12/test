@@ -1,8 +1,32 @@
 // next.config.ts
 import type { NextConfig } from "next";
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { resolveTheme } from "./src/app/lib/store.js";
+
+// Images moved from public/ to the Media library keep their old addresses:
+// each one redirects to its CDN copy — but only once the file is no longer in
+// public/. Redirects run before public files, so while a file is still there
+// this produces nothing for it and the site serves it exactly as before.
+// Source of truth: scripts/media-migration/mapping.json (written by upload.mjs).
+// Temporary (307) until MEDIA_REDIRECTS_PERMANENT=1, after the two-week watch.
+// See docs/reference/public-images-migration.md §4.6.
+const mediaRedirects = (() => {
+  try {
+    const mapping = JSON.parse(readFileSync(path.join(process.cwd(), "scripts/media-migration/mapping.json"), "utf8"));
+    // path-to-regexp treats these as syntax; file names like "Letter S logo@2x.webp" or "(1).webp" need them literal.
+    const literal = (p: string) => p.replace(/[()[\]{}?*+:!]/g, "\\$&");
+    return Object.entries(mapping as Record<string, { url: string; status: string }>)
+      .filter(([file, m]) => m?.status === "ok" && m.url && !existsSync(path.join(process.cwd(), "public", file)))
+      .flatMap(([file, m]) => [...new Set([file, encodeURI(file)])].map((source) => ({
+        source: literal(source),
+        destination: m.url,
+        permanent: process.env.MEDIA_REDIRECTS_PERMANENT === "1",
+      })));
+  } catch {
+    return [];
+  }
+})();
 
 // Brand logos that actually exist, read once at build time and exposed as
 // NEXT_PUBLIC_BRAND_LOGOS for brandLogoPath() in lib/helpers.js. Pages used to
@@ -349,6 +373,10 @@ const config: NextConfig = {
   // get.<brand domain> serves the Get landing page (app/(get)/get) at its root,
   // and a robots.txt that keeps every crawler out. The subdomain is added to
   // each brand's Vercel project as a domain; nothing else is needed.
+  async redirects() {
+    return mediaRedirects;
+  },
+
   async rewrites() {
     return {
       beforeFiles: [

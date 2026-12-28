@@ -1,6 +1,7 @@
 import { STORE_CONTACT } from "@/app/lib/store_constants";
 import { STORE_THEME } from "@/app/lib/store";
 import exclusionsSnapshot from "@/app/data/catalog-exclusions.snapshot.json";
+import { isMigrated, mediaSrc } from "@/app/lib/media-map";
 
 /**
  * The site's origin with no trailing slash, so `${BASE_URL}/path` is always
@@ -1216,7 +1217,9 @@ export function mapCategoryResults(cat) {
     // fixed — a cache purge is the only way out. A relative path has no such
     // dependency, and every consumer uses this value directly as an href.
     url: `/category/${slug}`,
-    image: `/images/categories/${slug}.webp`, // insert images which are named base on slug
+    // Named after the slug. mediaSrc() gives its Media library address once
+    // migrated, else the public/ path (docs/reference/public-images-migration.md).
+    image: mediaSrc(`/images/categories/${slug}.webp`),
     type: getCategoryType(cat.key),
     description: getCategoryDescription(cat.key),
     sub: (getCategorySubs(cat.key) || []).join(" · "),
@@ -1227,6 +1230,8 @@ export function mapCategoryResults(cat) {
 /**
  * Brand logos present in public/images/brand-logo, listed by next.config.ts at
  * build time. Referenced as a literal so it is inlined into client bundles too.
+ * Once a logo is in the Media library the media map knows it as well, so it
+ * keeps resolving after the file leaves public/.
  */
 const BRAND_LOGOS = new Set(
   (process.env.NEXT_PUBLIC_BRAND_LOGOS || "").split(",").filter(Boolean),
@@ -1239,8 +1244,11 @@ const BRAND_LOGOS = new Set(
  * page, and a wrongly-cased file (Infratech-grills.webp) worked on Windows and
  * broke on the case-sensitive production filesystem.
  */
-export const brandLogoPath = (slug) =>
-  slug && BRAND_LOGOS.has(slug) ? `/images/brand-logo/${slug}.webp` : null;
+export const brandLogoPath = (slug) => {
+  if (!slug) return null;
+  const path = `/images/brand-logo/${slug}.webp`;
+  return BRAND_LOGOS.has(slug) || isMigrated(path) ? mediaSrc(path) : null;
+};
 
 /** Files in public/images/nav-item-images, listed by next.config.ts at build time. */
 const NAV_ITEM_IMAGES = new Set(
@@ -1250,12 +1258,16 @@ const NAV_ITEM_IMAGES = new Set(
 /**
  * The image for a menu card on a listing page (e.g. /brands), or null when
  * there is none: the menu item's own feature_image, else its file in
- * public/images/nav-item-images if one exists. Null rather than a guessed path
- * so the card can show its name instead of a broken image.
+ * public/images/nav-item-images if one exists (in public/ or, once migrated, in
+ * the Media library). Null rather than a guessed path so the card can show its
+ * name instead of a broken image.
  */
-export const navCardImage = (item) =>
-  item?.feature_image ||
-  (item?.slug && NAV_ITEM_IMAGES.has(item.slug) ? `/images/nav-item-images/${item.slug}.webp` : null);
+export const navCardImage = (item) => {
+  if (item?.feature_image) return item.feature_image;
+  if (!item?.slug) return null;
+  const path = `/images/nav-item-images/${item.slug}.webp`;
+  return NAV_ITEM_IMAGES.has(item.slug) || isMigrated(path) ? mediaSrc(path) : null;
+};
 
 export function mapBrandResults(brand) {
   if (!brand) return null;
