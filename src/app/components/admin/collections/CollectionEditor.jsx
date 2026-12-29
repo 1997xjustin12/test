@@ -139,7 +139,7 @@ function Card({ title, description, children }) {
 export default function CollectionEditor({
   collection,
   savedAt,
-  filterTypes,
+  filterOptions,
   otherTitles,
   otherDescriptions,
   liveUrl,
@@ -265,11 +265,17 @@ export default function CollectionEditor({
             {image("banner_image", "Optional, wide (3:1). Shown under the intro.")}
             {text("banner_alt", { placeholder: draft.heading || fallback.content.heading })}
           </div>
-          <Row name="filter_type" label={F.filter_type.label} error={errors.filter_type} hint="Which filters show beside the products.">
+          <Row name="filter_type" label={F.filter_type.label} error={errors.filter_type} hint="Which filter groups show beside the products — the same sets as the menu's PLP pages.">
             <select id="f-filter_type" value={draft.filter_type} onChange={set("filter_type")} className={inputClass}>
               <option value="default">Default (ways to shop, brand, category, price)</option>
-              {filterTypes.filter((t) => t !== "default").map((t) => (
-                <option key={t} value={t}>{t}</option>
+              {[...new Set(filterOptions.map((o) => o.group))].map((group) => (
+                <optgroup key={group} label={group}>
+                  {filterOptions
+                    .filter((o) => o.group === group)
+                    .map((o) => (
+                      <option key={o.value} value={o.value}>{o.label.replaceAll("-", " ")}</option>
+                    ))}
+                </optgroup>
               ))}
             </select>
           </Row>

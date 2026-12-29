@@ -6,6 +6,7 @@ import StatusChip from "@/app/components/admin/collections/StatusChip";
 import { BASE_URL } from "@/app/lib/helpers";
 import { STORE_NAME } from "@/app/lib/store_constants";
 import { filter_types } from "@/app/lib/filter-helper";
+import { FILTER_TYPE_OPTIONS } from "@/app/lib/filter-type-options";
 import { localiseCopy } from "@/app/lib/collection-seo-shared";
 import { getCollectionsOverview } from "@/app/lib/collections-admin";
 
@@ -41,6 +42,18 @@ export default async function EditCollectionPage({ params }) {
 
   const liveUrl = `${BASE_URL}${row.path}`;
 
+  // The menu builder's grouped list, limited to sets the search can apply,
+  // plus any set that exists in filter_types but isn't listed there yet.
+  const keys = Object.keys(filter_types).filter((k) => k !== "default");
+  const listed = FILTER_TYPE_OPTIONS.filter((o) => keys.includes(o.value));
+  const filterOptions = [
+    ...listed,
+    ...keys
+      .filter((k) => !listed.some((o) => o.value === k))
+      .sort()
+      .map((k) => ({ group: "Other", label: k, value: k })),
+  ];
+
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-5">
       <div>
@@ -71,7 +84,7 @@ export default async function EditCollectionPage({ params }) {
       <CollectionEditor
         collection={c}
         savedAt={c.seo_updated_at || null}
-        filterTypes={Object.keys(filter_types).sort()}
+        filterOptions={filterOptions}
         otherTitles={copies("meta_title")}
         otherDescriptions={copies("meta_description")}
         liveUrl={liveUrl}
